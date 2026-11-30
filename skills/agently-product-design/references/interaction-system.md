@@ -57,6 +57,16 @@ GOV.UK 将样式、组件与任务模式分别组织，并以适用性、一致�
 
 依据（2026-11-21）：[GOV.UK 页签](https://design-system.service.gov.uk/components/tabs/)强调能预测内容，[任务列表](https://design-system.service.gov.uk/patterns/complete-multiple-tasks/)建议任务名用动词，任务状态单列；[SAP Fiori 界面用语](https://www.sap.com/design-system/fiori-design-web/v1-148/foundations/writing-and-wording/ux-writing/ui-text-guidelines-for-sap-fiori)及[GOV.UK 按钮](https://design-system.service.gov.uk/components/button/)强调简短、明确的动作；W3C 的[开关](https://www.w3.org/WAI/ARIA/apg/patterns/switch/)与[按钮](https://www.w3.org/WAI/ARIA/apg/patterns/button/)区分稳定名称加状态和随动作改名。中文目的地优先用名词是本规范的默认写法。
 
+### 操作引导与等待反馈
+
+设计每一步时，先判断下一步由谁推进。同一件事在不同角色眼中可以有不同呈现：申请人看到「等财务审核」，有审批权限的财务人员在同一份申请上看到「审核申请」。
+
+**轮到用户操作时，让界面指明动作。** 把可操作控件放在所处理的对象旁，通过分组、主次、控件名称和可用状态，让用户看出在哪里操作、操作会改变什么。先试着移去教用户点哪里的说明，若入口随即难找或几个动作难以区分，先改位置、标签或控件。只有用户在此刻做决定所需的条件、后果或错误修正方法仍不清楚时，才在对应位置补一句。
+
+**轮到系统或他人处理时，让用户看见交接和进展。** 在原操作处及时反馈请求是否已受理，再按场景显示对用户有意义的状态。短暂保存可就地显示「正在保存」并在成功后更新；跨人流转应显示正在等哪个角色或团队、下一次何时需要用户介入。进度可测时用实际完成量，总量或耗时未知时显示已确认的阶段。有可靠依据才给预计时间。较长等待若可离开，说明从哪里找回结果；只承诺已具备的通知或取消能力。完成后呈现结果，失败或需要补充时给出用户能执行的下一步。
+
+相关依据见 Nielsen 的[系统状态可见性与识别优先原则](https://www.nngroup.com/articles/ten-usability-heuristics/)及 IBM Carbon 对[可计量与不可计量进度](https://carbondesignsystem.com/components/progress-bar/usage/)的区分。
+
 ### 功能入口与跨场景衔接
 
 在具有首页、功能目录、对象详情等多层级的应用中，新增或修改功能须同时考虑页面主体和到达它的路径。先盘点相关角色当前从哪里开始、何时产生需求、已有入口和返回方式；按真实频率、重要性及上下文决定保留、调整或新增入口，不能只交付一个需靠直接 URL 才能找到的功能页。局部改动确认现有入口仍适用即可，不要求每次重做导航。
