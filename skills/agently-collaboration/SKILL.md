@@ -59,6 +59,24 @@ current progress, observed effect, next action and who owns it. Distinguish
 observed effects from intended benefits. Do not fabricate metrics, causality,
 completion, history or estimates to make a report look complete.
 
+## State the point directly
+
+Lead titles, openings and explanations with the intended point, value, action
+or supported position. Avoid rhetorical setups that first dismiss or belittle
+another idea merely to elevate the intended one, including habitual “not just
+X”, “we do not want merely X”, or “not X, but Y” openings. If the contrast adds
+no necessary meaning, state Y directly. When a comparison helps the reader,
+first explain the supported approach and its value, then the relevant
+shortcoming or alternative to avoid. Do not invent or exaggerate a negative
+comparison to make the preferred option sound stronger.
+
+This is an expression preference, not a ban on factual negatives. Preserve
+necessary prohibitions, failed results, corrections, exclusions and quoted
+evidence; do not soften an urgent warning or reverse a technical condition to
+force an affirmative opening. During revision, check whether removing the
+negative setup preserves the point and whether the first sentence now says
+what matters. Apply this to the whole rhetorical structure, not a keyword ban.
+
 ## Preserve the reader's order of understanding
 
 Plan what the reader needs to know at each point. Keep a simple explanation or
