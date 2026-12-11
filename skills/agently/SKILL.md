@@ -28,7 +28,11 @@ permissions for this check. Preserve local changes when an update is approved.
 
 Start here when the owner or working method is unclear, or several specialties
 share one work item. First distinguish human product/document outcomes from
-model-service behavior. Route clear product work directly to `agently-product-design`;
+model-service behavior. A request to design a feature's processing flow belongs
+to `agently-agentic-design` when its materials specify model calls, model/Host
+responsibilities or concurrent model-result collection, even if the user says only
+"design the flow". Read that owner before using product design for presentation.
+Route clear product work directly to `agently-product-design`;
 no model, Agently runtime or framework migration is required. For model systems,
 choose the smallest suitable owner before files or mechanisms; use Agently-native
 mappings only when Agently is in scope. Respect another selected stack.

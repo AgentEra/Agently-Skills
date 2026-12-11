@@ -141,10 +141,10 @@ where supported; describe model duties and distinguish Host, Action/tool and
 human work. Label key input/output edges, branches, joins, waits and loops.
 Reuse existing topology; distinguish observed/proposed behavior and unknown edges.
 
-Prefer available image-generation tools such as imagegen or diagram renderers
-when they improve clarity. Verify generated labels, edges and duties against
-the source. Mermaid/SVG/ASCII is a valid fallback; unavailable image tools must
-not block review. Keep exact contracts in tables, not only inside an image.
+Use the shared [flow presentation guidance](../../agently-agentic-design/references/model-request-topology.md#flow-presentation)
+for the diagram deliverable and its verification. A diagram source block alone
+is not a rendered diagram. Keep exact contracts in tables alongside the visual;
+image-generation availability does not determine whether a flow can be drawn.
 
 Invite inventory/responsibility corrections. With clear scope, the flow and
 grouped Prompt details may share a reply; do not force an inventory-only turn.
