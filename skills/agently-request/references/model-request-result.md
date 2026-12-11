@@ -175,6 +175,12 @@ before applying it.
   items remain provisional until final validation, and synthetic repair must
   never authorize irreversible work or long-output retention
 
+- in Agently 4.1.4.13+, `yaml_literal`, `hybrid`, and `xml_field` emit typed
+  field completions with `completion_source="final_reconciliation"` after final
+  parsing. Earlier field boundaries are provisional text, not empty typed
+  values. Reading the stream must preserve final lists, objects and scalar
+  values returned by the cached data/object getters
+
 Final-only consumption:
 
 ```python
