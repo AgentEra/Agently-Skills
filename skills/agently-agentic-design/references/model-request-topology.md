@@ -95,16 +95,20 @@ consequential proposed changes; grouping is not runtime node consolidation.
 
 ## Flow Presentation
 
-Presentation rules belong to `agently-product-design` when installed; read its
-`references/diagram-and-board.md` only for a diagram deliverable. Keep this
-reference responsible for topology semantics. Standalone fallback: an unspecified
-technical architecture diagram is a logical layered SVG, showing support
-bottom-to-top/left-to-right, not Mermaid. For business flows, group by business
-function, distinguish the main path from feedback/recovery, and use meaningful
-names. Preserve needed conditions and ownership; a logical layer is not a
-physical deployment or execution order. Prefer editable native/SVG/HTML sources
-and inspect the rendered artifact. Existing Mermaid blocks below are topology
-notation examples, not a required delivery medium.
+Presentation rules belong to `agently-product-design` when installed. For a
+flow-design deliverable, read its `references/diagram-and-board.md` before
+choosing notation, layout and carrier, then inspect the rendered result using
+its path-based acceptance. This reference owns topology semantics; do not
+maintain a competing list of interchangeable fallback formats here.
+
+If that skill is unavailable, draw an editable SVG or a supported native visual
+and inspect its rendered preview. For an unspecified technical architecture,
+use a logical layered SVG showing actual support/constraint relationships;
+label the arrow semantics rather than implying execution order. For flows,
+make the relevant branching, parallel work and collection visible. Only when
+the host cannot render or expose a visual may a textual flow be the delivered
+fallback; state that limitation. Missing imagegen is not such a limitation.
+Mermaid blocks below are notation examples, not a required delivery medium.
 
 Keep node names consistent with the contract tables. Label model, deterministic,
 tool, data/state and human roles where present; show important inputs/outputs,

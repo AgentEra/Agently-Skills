@@ -71,3 +71,20 @@ Use the task's requested language. A flow picture accompanies a concise text
 walkthrough and precise contracts; it never proves behavior by itself. Read the
 [flow presentation guidance](model-request-topology.md#flow-presentation) when
 choosing or delivering a diagram.
+
+## Bounded Teaching and Demonstration Work
+
+For a lesson or focused demonstration, use the declared learning goal and
+provided input/output contract to choose scope. Show the execution relationships
+needed to understand that goal; simpler business requirements do not justify
+hiding the concurrency, ordering or handoffs being taught. Reuse the useful
+structure of an accepted visual without restoring its obsolete business rules.
+Keep ownership and node/edge checks compact; do not turn each ledger into a
+mandatory report section or add production hardening unrelated to the lesson.
+
+In reviews, inspect the full effective request (including input, instructions
+and output schema) before asserting that a condition is missing. Distinguish a
+reproducible contract violation from a semantic risk and an optional improvement.
+A short prompt or free-text field alone is not evidence of poor quality; judge
+it against its consumer and representative results. Keep untested risks
+conditional and propose the smallest relevant check.
