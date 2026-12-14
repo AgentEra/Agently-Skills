@@ -59,6 +59,21 @@ current progress, observed effect, next action and who owns it. Distinguish
 observed effects from intended benefits. Do not fabricate metrics, causality,
 completion, history or estimates to make a report look complete.
 
+Before explaining a finding or recommending action, ask what the reader can
+reasonably know and what they need to decide. Start with an answer they can
+understand. Where the impact is unclear, follow one familiar task from its
+expected outcome to the point where someone gets a different result. Explain
+what that changes for them. Group related findings around this goal and say
+why the first action matters most. A short answer can do this in one sentence.
+
+Keep the observation and its limits beside the claim. Separate actual rules,
+available capabilities, instructions for using them and assumptions introduced
+by a test. Say what the comparison measured, what remains uncertain, and who
+can change the outcome. When a recommendation might sound like a request
+for approval, clarify what needs a decision now, if anything. Use the
+product design guidance for a report or visual when available. Adapt the
+structure to the question.
+
 ## State the point directly
 
 Lead titles, openings and explanations with the intended point, value, action
@@ -180,10 +195,12 @@ not the work required to satisfy them.
 
 ## Check the message from the reader's position
 
-Before sending, check that a reader with the stated role and reasonable prior
-knowledge can understand the task, main result, supporting reasons and next
-action from this message alone. Expand unexplained references and missing
-logical steps. Read each action from the recipient’s position: can they identify the participants, action and object needed to understand what happened, even when the sentence contains no pronoun? Supply the missing object from known facts. Keep natural omissions and pronouns when nearby text makes the meaning clear. Read in the presented order: mark any forced forward lookup or
+Read the message once without the investigation notes. Could a newcomer to
+the work explain why this matters, who is affected and how, what supports the
+conclusion and who acts next? If they would have to guess, put the missing
+premise beside the claim. Cut repetition and incidental detail first. Keep a
+qualification if removing it changes the reader’s judgment or next action.
+Expand unexplained references and missing logical steps. Read each action from the recipient’s position: can they identify the participants, action and object needed to understand what happened, even when the sentence contains no pronoun? Supply the missing object from known facts. Keep natural omissions and pronouns when nearby text makes the meaning clear. Read in the presented order: mark any forced forward lookup or
 backtracking, then bring essential context to its use or reorder the material.
 Remove repeated background, procedural narration and generic
 “not X” statements that do not affect understanding. This is a static self-check,
