@@ -31,7 +31,7 @@ Skills 仓库。
 - `agently-request` - 模型请求、Prompt、结构化输出、响应消费、session memory、
   embeddings 与检索。
 - `agently-runtime` - Action Runtime、MCP、ExecutionResource、TaskWorkspace、
-  RecordStore、服务适配和可选 DevTools。
+  RecordStore、服务适配和运行诊断。
 - `agently-stage` - 进程内任务生命周期、同步/异步桥接、loop-neutral handle、
   stream、replay channel、事件与背压。
 - `agently-triggerflow` - 显式分支、并发、暂停恢复、可重启工作流，以及可检查的

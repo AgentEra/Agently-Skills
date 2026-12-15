@@ -27,7 +27,7 @@ Use this file as installation-time guidance after the skills are added into anot
   under bounded execution, operator, model-scheduler, and host admission limits;
   expose host worker/thread-pool settings when blocking code is present.
   Defaulting an unanalyzed complex workflow to all-serial execution is prohibited.
-- Treat `agently-devtools` as an optional companion package installed from PyPI, not as a required source-repo dependency.
+- Start diagnostics with the built-in console, RuntimeEvents and the project's existing logs. Do not suggest installing extra tooling for routine observation or review.
 - Keep public skill boundaries capability-first and mutually exclusive.
 - Treat multi-agent, judge, and review flows as scenario recipes unless they need a dedicated framework surface.
 - For Agently framework internals, follow the core module style: class-owned
@@ -402,7 +402,7 @@ Use this file as installation-time guidance after the skills are added into anot
   for that named gate. A prior blanket instruction is not sufficient.
 - Keep provider settings under the namespace actually read by the active plugin. For `OpenAICompatible`, prefer `plugins.ModelRequester.OpenAICompatible.*`.
 - Prefer `Agently.load_settings("yaml_file", path, auto_load_env=True)` for file-backed settings. Use `Agently.set_settings(...)` for inline overrides.
-- Keep optional DevTools wiring in the integration layer through `ObservationBridge`, `EvaluationBridge`, or `create_local_observation_app` instead of scattering debug hooks across workflow code.
+- Keep observation adapters in the integration layer and execution decisions in the workflow.
 
 ## Design catalog maintenance
 
@@ -424,7 +424,7 @@ the old entry when verified. Do not schedule cleanup or rewrite historical recor
 - `agently-agentic-design`: cross-owner architecture, ModelRequest/value/event topology,
   evidence and identity boundaries, lifecycle, pressure, and audit design
 - `agently-request`: provider wiring, env placeholders, model settings, prompt config, structured output, response reuse, session memory, embeddings, and retrieval
-- `agently-runtime`: Action Runtime, tools, MCP, ExecutionResource, FastAPIHelper, `auto_func`, `KeyWaiter`, and optional `agently-devtools` observation, evaluation, and playground integration
+- `agently-runtime`: Action Runtime, tools, MCP, ExecutionResource, FastAPIHelper, `auto_func`, `KeyWaiter`, and runtime diagnostics
 - `agently-stage`: Stage task lifetime, sync/async bridges, loop-neutral
   handles, settlement, StageStream, Tunnel, EventEmitter, pressure, and idle
   diagnostics
@@ -438,5 +438,4 @@ the old entry when verified. Do not schedule cleanup or rewrite historical recor
   ordering, side-effect, and capacity constraints.
 - Do not expose raw model parser paths directly to the UI when the workflow can translate them into stable business events.
 - Do not keep provider auth, model name, or base URL in ad hoc Python literals when settings plus `${ENV.xxx}` placeholders fit.
-- Do not tell users to clone or editable-install the private DevTools source when the public package `pip install agently-devtools` already matches the supported integration path.
 - Do not make a goal-pursuit task use a required capability by leaning on a strong prompt instruction or a business-specific special case. When an AgentTask must use a particular Action, Skill, or Skill pack, express it as a framework capability contract: make capabilities visible to the planner (`planner_capabilities`), bound the step with structured `step_scope`, and declare `capability_evidence_requirements` that the host validates against execution evidence. TaskDAG is an independent submitted-graph capability, not an AgentTask requirement or route. The prompt is explanatory, not the guarantee; keep scenario-specific checks in examples and tests, never in framework paths.

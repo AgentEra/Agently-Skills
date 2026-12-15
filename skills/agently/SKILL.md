@@ -86,7 +86,7 @@ product or writing tasks, route to the product Skill and continue its method.
   auto_continue, TTS/STT audio, result reuse, session memory, embeddings, or
   retrieval—uses `agently-request`.
 - AgentExecution plugins, final policies, Actions, Shell, MCP, ExecutionResource, TaskWorkspace, RecordStore, service
-  exposure, RuntimeEvent, or DevTools uses `agently-runtime`.
+  exposure, RuntimeEvent, or runtime diagnostics use `agently-runtime`.
 - Process-local task lifetime, sync/async bridging, loop-neutral handles,
   settlement, replay channels, or local listeners uses `agently-stage`.
 - Cross-owner architecture, request/value/event topology, evidence and identity

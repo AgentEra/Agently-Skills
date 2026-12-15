@@ -89,9 +89,9 @@ with its existing mechanism owner.
    [Observability and Validation](references/observability-and-validation.md#ordered-diagnosis-before-model-tuning):
    execution reachability, execution logic, actual model input, bounded Prompt
    experiments, then an authorized stronger-model comparison if tuning fails.
-   When DevTools evidence or reviewer comments are available, read them through
-   the [review workflow](../agently-runtime/references/devtools-review.md),
-   verify the source evidence, and return rerun findings to the original review.
+   For reviewer comments or comparisons, use the
+   [review workflow](../agently-runtime/references/evidence-review.md)
+   to verify source evidence and compare reruns against the agreed criteria.
 9. Hand concrete implementation to the mechanism-owning Skill.
 
 ## Required Topology Contract

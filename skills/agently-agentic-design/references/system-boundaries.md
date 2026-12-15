@@ -32,7 +32,7 @@ TriggerFlow definitions and does not own submitted TaskDAG data.
 
 - Prefer a small stable contract over pass-through managers and shallow facades.
 - Keep domain decisions independent from providers, storage, transport, UI,
-  DevTools, and framework glue.
+  diagnostic tools, and framework glue.
 - Put mechanism adapters at the outside; point dependencies toward domain and
   execution contracts.
 - Add a public entity only when an existing owner cannot carry the behavior.

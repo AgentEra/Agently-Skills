@@ -31,7 +31,7 @@ invocation. Migrate the behavior the application relies on.
 | Open-ended bounded planning/replan | AgentTask through AgentExecution | Planner authority, evidence requirements, verification, and terminal bounds. |
 | Message/state short-term memory | Session / SessionMemory | Conversation scope, trimming/summarization, accepted writes, and isolation. |
 | Retriever / vector store / RAG chain | RecordStore or an existing retriever exposed as ContextSource/Action, then ContextReader + ModelRequest synthesis | Filters, scores where meaningful, source identity, exact readback, citation and fallback behavior. |
-| Middleware/callbacks/tracing | Agent/ModelRequest extension boundary or RuntimeEvent/DevTools | Ordering, mutation authority, failure behavior, and redaction. |
+| Middleware/callbacks/tracing | Agent/ModelRequest extension boundary or RuntimeEvent | Ordering, mutation authority, failure behavior, and redaction. |
 | Multi-stage application logic outside one invocation | TriggerFlow | Branches, joins, waits, state, events, and restart behavior. |
 
 ## Decisions That Need Evidence

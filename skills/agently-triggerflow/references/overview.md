@@ -92,10 +92,10 @@ their looping behavior should remain graph-visible through emits and
 prevents duplicate graph declarations; it must not dedupe runtime signals,
 because repeated emits are real business events.
 
-TriggerFlow definitions, chunk signal metadata, origin-chunk payloads, resume context, and sub-flow interrupt projection support graph-oriented debugging and local DevTools visualization without duplicating the workflow description.
+TriggerFlow definitions, chunk signal metadata, origin-chunk payloads, resume context, and sub-flow interrupt projection support graph-oriented debugging without duplicating the workflow description.
 
 For the concrete `instant -> runtime stream` pattern, read `references/stream-bridge.md`.
-For graph, export, and observation design, read `references/devtools-graph.md`.
+For graph, export, and observation design, read [Graph and observation](flow-graph.md).
 
 Local focused examples:
 
@@ -112,4 +112,3 @@ When writing or updating guidance, align with the current Agently examples:
 - `examples/trigger_flow/automatic_stage_sync_provider.py` for the low-level sync chunk -> provider `with Stage()` -> async SDK -> sync state round trip
 - `examples/step_by_step/11-triggerflow-*.py` for tutorial-style coverage of the same APIs
 - `examples/fastapi/fastapi_helper_triggerflow_ollama.py` for local Ollama + FastAPIHelper integration
-- `examples/devtools/*trigger_flow*.py` and observation bridge examples for DevTools integration

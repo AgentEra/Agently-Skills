@@ -301,9 +301,9 @@ them and use an allowlist of RuntimeEvents for framework lifecycle facts. Trace
 records facts; Eval judges semantic quality. Do not copy full prompts, deltas,
 secrets, or raw metadata into every event.
 
-Attach optional DevTools observation in the integration layer. DevTools may
-visualize and store facts; it does not own routing, workflow policy, or semantic
-truth.
+Keep observation in the integration layer. Use existing logs and events for
+diagnosis. Routing, workflow policy, and semantic judgments stay with their
+respective owners.
 
 ## Testing and Evidence
 
