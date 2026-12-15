@@ -98,10 +98,9 @@ not look like a new business decision.
 ## Observation Is Not Policy
 
 Existing RuntimeEvents, lineage, Action observations, and
-`model_request_telemetry` can reconstruct what happened. DevTools may record,
-query, visualize, and compare those facts. Neither surface decides whether a
-route is correct, whether to retry, whether evidence is sufficient, or whether
-the task is complete.
+`model_request_telemetry` can reconstruct what happened. Use these facts to compare
+runs. Keep routing, retries, evidence sufficiency, and task acceptance with
+the owners of those decisions.
 
 Do not add runtime event fields solely to satisfy this design Skill. First use
 the existing observable contract. Report an instrumentation gap when a required
@@ -246,6 +245,5 @@ Do not upgrade an inference because the final output looks plausible or bad.
 - Are sensitive content, truncation, and retention handled explicitly?
 
 Use `agently-runtime` for concrete RuntimeEvent, telemetry, TaskWorkspace,
-RecordStore, Action,
-and DevTools mechanisms. Use the owning request or TriggerFlow Skill for any
+RecordStore, and Action mechanisms. Use the owning request or TriggerFlow Skill for any
 implementation change found by the audit.

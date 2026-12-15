@@ -42,7 +42,7 @@ a private runtime mechanism.
 - TriggerFlow state/signals, workflow close, recovery, or application
   orchestration: use `agently-triggerflow`.
 - Actions, ExecutionResources, TaskWorkspace, RecordStore, services, or
-  DevTools: use `agently-runtime`.
+  runtime diagnostics: use `agently-runtime`.
 
 - Performance, thread budgets, batching, replay costs and optional notification grouping:
   [performance.md](references/performance.md).

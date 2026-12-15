@@ -690,11 +690,11 @@
       ]
     },
     {
-      "id": "devtools-observation-zh",
-      "scenario_id": "agent-extensions-devtools",
+      "id": "runtime-observation-zh",
+      "scenario_id": "agent-extensions-observation",
       "locale": "zh",
       "intent_style": "direct-leaf",
-      "query": "帮我把 agently-devtools 接到现有 Agently 应用里，我想在本地看 runtime observation、logs 和 playground，但不想自己写上传桥。",
+      "query": "现有 Agently 应用里两次模型调用的输出混在一起了，怎么从本地日志和运行事件中看清每次请求的进度和结果？",
       "installed_skills": [
         "agently",
         "agently-runtime",

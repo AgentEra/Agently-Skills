@@ -1,6 +1,6 @@
 ---
 name: agently-runtime
-description: "Use for Agently runtime extensions: AgentExecution plugins and final review/artifact policies, Actions and MCP, Shell/BashExecutor and PowerShell permissions, ExecutionResource lifecycle, TaskWorkspace, RecordStore, auto_func and KeyWaiter, FastAPIHelper, or optional DevTools observation."
+description: "Use for Agently runtime extensions: AgentExecution plugins and final review/artifact policies, Actions and MCP, Shell/BashExecutor and PowerShell permissions, ExecutionResource lifecycle, TaskWorkspace, RecordStore, auto_func and KeyWaiter, FastAPIHelper, or runtime diagnostics with logs and RuntimeEvents."
 ---
 
 # Agently Runtime
@@ -44,11 +44,10 @@ multi-stage progression must remain visible in the execution graph. Use
   [actions-execution-resource.md](references/actions-execution-resource.md).
 - `auto_func`, KeyWaiter, `FastAPIHelper`, SSE, or WebSocket exposure:
   [helpers-and-services.md](references/helpers-and-services.md).
-- RuntimeEvent, logs, traces, evaluation, playground, or DevTools:
-  [devtools.md](references/devtools.md).
-- Evidence-backed reviewer comments, Coding Agent responses and rerun comparison:
-  [devtools-review.md](references/devtools-review.md). Requires DevTools 0.2; check the API
-  capability before using its writeback steps.
+- Built-in debug output, logs, traces, or RuntimeEvent interpretation:
+  [Runtime diagnostics](references/runtime-diagnostics.md).
+- Review comments, evidence checks, scenario evaluation, or rerun comparison:
+  [Evidence review](references/evidence-review.md).
 - TaskContext, ContextReader, SkillLibrary, and real-world Skill packages:
   [context-and-skills.md](../agently/references/context-and-skills.md).
 

@@ -1,6 +1,6 @@
 # TriggerFlow Graph And Observation
 
-Use this reference when the workflow design needs to stay inspectable in local DevTools, exported configs, or review artifacts.
+Use this reference when the workflow design needs to stay inspectable in execution traces, exported configs, or review artifacts.
 
 ## Why This Matters
 
@@ -14,7 +14,7 @@ The practical outcome is:
 
 That means the same TriggerFlow design can power:
 
-- execution graphs in DevTools
+- execution graphs derived from the workflow definition
 - runtime troubleshooting
 - exported JSON or YAML flow configs
 - Mermaid diagrams kept with project assets or review docs
@@ -56,12 +56,3 @@ Keep runtime resources and flow structure separate:
 
 - definition and state export are for workflow structure plus serializable execution state
 - non-serializable resources should be injected back through runtime resources
-
-## DevTools Relationship
-
-When the user wants local visualization through `agently-devtools`, keep the responsibilities split:
-
-- `agently-runtime` owns attaching `ObservationBridge`, evaluation tooling, and the local console
-- `agently-triggerflow` owns making the workflow readable, stable, and graph-friendly enough to observe well
-
-Do not move workflow responsibility into DevTools. Make the TriggerFlow clearer.

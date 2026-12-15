@@ -327,7 +327,7 @@ or Skills-owned React/strategy executor.
 ## Observation and Testing
 
 - Keep Action RuntimeEvent payloads bounded/redacted; full private values stay
-  out of logs and DevTools.
+  out of logs and diagnostic exports.
 - Use `agent.action.summarize_records(...)` when host code needs a deterministic
   rollup of attempted/successful/failed Actions and validation commands.
 - Deterministic tests may prove schemas, policy, scope, files, records,

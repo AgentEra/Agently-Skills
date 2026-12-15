@@ -34,7 +34,7 @@ historical inspection, not new installations.
 - `agently-request` - configure model requests, prompts, structured output,
   response consumption, session memory, embeddings, and retrieval.
 - `agently-runtime` - use Action Runtime, MCP, ExecutionResource,
-  TaskWorkspace, RecordStore, service adapters, and optional DevTools.
+  TaskWorkspace, RecordStore, service adapters, and runtime diagnostics.
 - `agently-stage` - work with process-local task lifetime, sync/async bridges,
   loop-neutral handles, streams, replay channels, events, and backpressure.
 - `agently-triggerflow` - build explicit branching, concurrent, resumable, and

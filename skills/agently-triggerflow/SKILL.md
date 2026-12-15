@@ -40,7 +40,7 @@ verification, and repair without application-authored stage topology.
 - Optional runtime guidance versus required external wait:
   `references/runtime-intervention.md`.
 - Stable application stream projection: `references/stream-bridge.md`.
-- DevTools graph/observation: `references/devtools-graph.md`.
+- Workflow graphs, exports, and execution traces: [Graph and observation](references/flow-graph.md).
 - Full value/signal topology review:
   `../agently-agentic-design/references/execution-topology-validation.md`.
 - Direct Stage scopes, settlement, bridges, channels, or listeners use
@@ -148,5 +148,5 @@ first positional `TriggerFlow(...)` argument.
 - Closure-captured live business resources instead of explicit runtime
   resources and resolvers.
 - `flow_data` as ordinary per-execution state.
-- DevTools diagrams as topology source of truth instead of the definition and
+- Rendered diagrams as topology source of truth instead of the definition and
   runtime metadata.
