@@ -176,6 +176,23 @@ This prevents soft imperfections from becoming an endless design blocker.
 
 ## Experiment and A/B Evidence
 
+Match the response to the decision and available evidence:
+
+- **Plan.** Specify the difference under test, independent reference outcomes,
+  representative paired cases and controls. Define the unit, eligible population,
+  denominator, acceptable trade-offs and regressions that would block adoption.
+  Keep the original user inputs identical across variants when testing guidance.
+- **Run.** Within the authorized scope and budget, execute the comparison,
+  preserve per-case evidence and account for skips, failures and missing judgments.
+  If blocked, name what was actually exercised and what remains untested.
+- **Report.** Recompute results from the supplied or newly measured evidence.
+  Separate distinct cases from repeated runs and item-level errors. Show
+  denominators, inspect a concrete changed case when available, and state
+  what the comparison supports. Check what each variant actually received
+  before attributing a cause. Distinguish module accuracy from downstream
+  effects and a proposed next test from approval to deploy. Missing outcomes,
+  replay, and hypothetical examples cannot establish a new end-to-end gain.
+
 Before judging content or proposing a Prompt fix, read
 [Ground Each Review Criterion](../../agently/references/model-quality-validation.md#ground-each-review-criterion).
 Apply it to instruction compliance, task semantics, lossy summaries, and

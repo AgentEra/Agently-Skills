@@ -1,6 +1,6 @@
 ---
 name: agently-agentic-design
-description: "Use to design, understand, tune, or audit a non-trivial model workflow, including framework-undecided designs, partial implementations, and production reviews: model-node responsibilities, input/output completeness, data-flow correctness or redundancy, model-versus-Host/workflow ownership, topology, evidence, lifecycle, concurrency, or observed execution effects. The user need not say Prompt review or name Agently. Use agently-request for one request family and agently-triggerflow for already-decided executable orchestration details."
+description: "Use to design, understand, tune, or audit a non-trivial model workflow, including framework-undecided designs, partial implementations, and production reviews: model-node responsibilities, input/output completeness, data-flow correctness or redundancy, model-versus-Host/workflow ownership, topology, evidence, lifecycle, concurrency, observed execution effects, or quality experiments and reports for model-driven modules or workflows. The user need not say Prompt review or name Agently. Use agently-request for one request family and agently-triggerflow for already-decided executable orchestration details."
 ---
 
 # Agently Agentic Design
@@ -67,6 +67,32 @@ Unresolved product/project shape still routes through `agently`; cross-owner
 design belongs here, while a resolved single-request or runtime question stays
 with its existing mechanism owner.
 
+## Review an existing flow or evaluate a change
+
+When a team needs to understand how an existing model workflow produced an
+outcome, lead with a brief finding, then reconstruct the **current** path before
+offering a change. Even a short chain can lose a decisive fact at a handoff.
+Use the supplied case unchanged. Deliver both views in the same review:
+
+1. A [business flow diagram](references/model-request-topology.md#flow-presentation)
+   showing what people, models and program steps do, what passes between them
+   and where the outcome first diverges from the goal. Label uncertain links.
+2. Below it, a [current request table for each distinct model step](../agently-request/references/prompt-management.md#show-a-business-prompt-for-review).
+   Trace the case from the actual input and instruction through the declared
+   output, observed return and next consumer. Identify which needed fact was
+   available at each decision. Keep proposals and replacement code separate.
+
+Check the review with proposed fixes hidden. Can the reader explain the result
+from the existing requests and handoffs alone? Distinguish a step fulfilling
+its stated task from the overall system meeting the business goal.
+
+For a quality question, identify whether the user needs an experiment design,
+an authorized run, or analysis of existing results. Follow [experiment and A/B
+evidence](references/observability-and-validation.md#experiment-and-ab-evidence).
+A plan can define what would count as improvement. A verdict needs observations.
+Use these deliverables for the corresponding question, without imposing a
+full workflow audit on a standalone measurement or a simple factual answer.
+
 ## Core Workflow
 
 1. State the business decisions and completion invariants.
@@ -109,11 +135,8 @@ before drawing; deliver and inspect the visual without waiting for the user to
 ask for a picture. This does not require a diagram for a simple factual answer.
 Use the existing topology, not another
 ledger; a drawing alone does not prove runtime correctness or quality.
-Group related node tables for comparison under
-`../agently-request/references/prompt-management.md`: up to three logical nodes
-may share a reply, and tightly coupled larger groups are allowed. Clear scope
-can be shown with its details in the same reply. Preserve consequential-change
-confirmation and revisit only affected responsibilities/handoffs after revision.
+Group related requests for comparison without merging their contracts. Preserve
+consequential-change confirmation and revisit only affected handoffs after revision.
 
 Every non-trivial linear, branching, concurrent, or looped application needs:
 
