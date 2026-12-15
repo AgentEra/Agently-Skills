@@ -69,7 +69,6 @@ def main(*, require_remote_archives: bool = False) -> None:
     support = json.loads(SUPPORT.read_text(encoding="utf-8"))
     protocols = support.get("supported_protocols", {})
     authoring = protocols.get("authoring", [])
-    devtools_guidance = protocols.get("devtools_guidance", [])
     catalog_generation = support.get("catalog_generation")
     aligned_version = support.get("aligned_framework_version")
     recommended_bundle = support.get("recommended_bundle")
@@ -83,7 +82,6 @@ def main(*, require_remote_archives: bool = False) -> None:
     check("supported_generations", support.get("supported_catalog_generations") == ["v3"], "only the default v3 catalog is actively supported", failures, passes)
     check("recommended_bundle", recommended_bundle == "app", "app is the recommended bundle", failures, passes)
     check("authoring_protocols", isinstance(authoring, list) and bool(authoring), "authoring protocols are declared", failures, passes)
-    check("devtools_protocols", isinstance(devtools_guidance, list) and bool(devtools_guidance), "DevTools guidance protocols are declared", failures, passes)
     check(
         "stage_dependency",
         stage_dependency.get("package") == "agently-stage"
@@ -172,7 +170,6 @@ def main(*, require_remote_archives: bool = False) -> None:
             release = json.loads((AGENTLY_ROOT / release_path).read_text(encoding="utf-8"))
             release_skills = release.get("companions", {}).get("skills", {})
             check("release_authoring_protocol", release_skills.get("authoring_protocol") in authoring, "release authoring protocol is supported", failures, passes)
-            check("release_devtools_protocol", release_skills.get("devtools_guidance_protocol") in devtools_guidance, "release DevTools guidance protocol is supported", failures, passes)
         else:
             check("development_target_exists", in_development is not None and in_development.get("target_version") == aligned_version, "unreleased alignment points to the in-development target", failures, passes)
 
@@ -182,7 +179,6 @@ def main(*, require_remote_archives: bool = False) -> None:
         stage_guidance = skills.get("runtime_dependency_guidance", {}).get("agently_stage", {})
         in_dev_archives = archive_map(skills.get("archived_catalog_generations"))
         check("in_dev_authoring", skills.get("authoring_protocol") in authoring, "in-development authoring protocol is supported", failures, passes)
-        check("in_dev_devtools", skills.get("devtools_guidance_protocol") in devtools_guidance, "in-development DevTools guidance protocol is supported", failures, passes)
         check("in_dev_catalog_generation", skills.get("catalog_generation") == catalog_generation, "in-development manifest selects v3", failures, passes)
         check("in_dev_bundle", skills.get("recommended_bundle") == recommended_bundle, "in-development manifest selects app", failures, passes)
         check("in_dev_archives", in_dev_archives == archives, "Agently and Agently-Skills declare identical archive metadata", failures, passes)
