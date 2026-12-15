@@ -105,10 +105,12 @@ If that skill is unavailable, draw an editable SVG or a supported native visual
 and inspect its rendered preview. For an unspecified technical architecture,
 use a logical layered SVG showing actual support/constraint relationships;
 label the arrow semantics rather than implying execution order. For flows,
-make the relevant branching, parallel work and collection visible. Only when
-the host cannot render or expose a visual may a textual flow be the delivered
-fallback; state that limitation. Missing imagegen is not such a limitation.
-Mermaid blocks below are notation examples, not a required delivery medium.
+make the relevant branching, parallel work and collection visible.
+
+For a text-only host that accepts source, include the complete editable SVG
+in the answer and identify the rendering check as pending. If even source
+delivery is unavailable, state the constraint and preserve the path in text.
+Use Mermaid only on explicit request. Its examples below illustrate notation.
 
 Keep node names consistent with the contract tables. Label model, deterministic,
 tool, data/state and human roles where present; show important inputs/outputs,

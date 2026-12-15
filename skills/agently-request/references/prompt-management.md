@@ -191,9 +191,18 @@ examples table when used, and an output-field constraint table. Keep cells
 short enough to scan; expand long topics into named sections rather than one
 giant cell. Show real proposed wording, not merely “put rules here.”
 
-Adapt or omit tables for the decision. The layout is not a mandatory business
-template or new runtime schema; use the flexible grouping and confirmation
-boundaries above. Use redacted representative inputs.
+For a review of an existing flow, give each distinct request its own compact
+table under the same business name used in the diagram. Show the decision,
+the input value and its source, the current instruction in its original words,
+the declared output shape, the observed return for this case and the next
+consumer's use. Show relevant context and transformations at the handoff.
+Label code, supplied examples and captured requests separately. If only
+source is available, quote the configured instruction and mark the final
+dispatched content unverified. Redact sensitive data and identify material gaps.
+A summary of stages or a newly written Prompt cannot establish the current contract.
+
+For other decisions adapt or omit unnecessary tables. Keep the flexible grouping
+and confirmation boundaries above.
 Keep the view aligned with the real request chain/config and the rendered-prompt
 audit below; a design table alone does not prove what was dispatched.
 
