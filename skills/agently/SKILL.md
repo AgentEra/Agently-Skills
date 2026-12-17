@@ -72,6 +72,11 @@ product or writing tasks, route to the product Skill and continue its method.
 
 ## Route by Owner
 
+- For editing an article or improving supplied prose, **invoke
+  `agently-product-design`** and follow its “编辑已有稿件” section. If Skill
+  invocation is unavailable, read [its entry](../agently-product-design/SKILL.md#编辑已有稿件).
+  An article about a technology is still a writing task.
+
 - Product goals, role/behavior coverage, interface/component/layout design,
   document readability or diagrams use `agently-product-design`. It has four
   conditional modules, not four mandatory phases or Agents. An ordinary API or
