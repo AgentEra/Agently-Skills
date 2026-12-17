@@ -352,7 +352,10 @@ not combine with auto_continue and has no ordinary-field dependency marker.
 - choose streaming mode separately from output format:
   - use `get_generator(type="instant")` or
     `get_async_generator(type="instant")` when UI/progress consumers need
-    structured `StreamingData` field updates before completion
+    structured `StreamingData` field updates before completion. For JSON,
+    replace the field preview with `item.value`. See [field and delta
+    handling](model-request-result.md#native-first-rules) for partial and
+    completion events
   - `instant` is supported for `json`, `flat_markdown`, `hybrid`,
     `xml_field`, `yaml_literal`, and `auto` after auto resolves to one of its
     structured formats
