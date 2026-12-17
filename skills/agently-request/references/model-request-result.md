@@ -145,6 +145,15 @@ before applying it.
   exposes the accepted attempt's `reasoning_delta` list and nullable final
   `reasoning` text; replacement retries reset both. These fields preserve only
   provider-supplied content and never infer hidden chain-of-thought
+- For structured JSON field previews, keep the current value per concrete
+  path. Assign `item.value` to that field, including on completion. It is the
+  value so far, so appending it repeats earlier text. A completion event can
+  carry the same value and no delta. For append-only string updates,
+  `item.delta` can supply the new suffix. Use the current value to reconcile
+  replacements or replay, and keep the accepted final result authoritative.
+  Check a field split across chunks, its closing event and the next field.
+  Inspect intermediate displays for repetition or loss even when the final
+  result is correct.
 - treat `instant` `.is_complete` as path completion, not a global display-order
   barrier. For Web UI, SSE, or WebSocket consumers, render each path into its
   own slot. For CLI consumers that print multiple paths into one terminal area,
