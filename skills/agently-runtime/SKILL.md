@@ -31,9 +31,14 @@ Use this Skill after the request or workflow owner is known. Use
 multi-stage progression must remain visible in the execution graph. Use
 `agently-stage` only for process-local lifetime and sync/async bridging.
 
-When readers need to trace responsibilities or handoffs across runtime
-components, read the [diagram guidance](../agently-product-design/references/diagram-and-board.md) and show
-the relevant boundaries or sequence. Skip extra visuals for local fixes.
+**Decide whether a diagram helps.** Show the relevant boundaries or sequence when readers need to trace
+responsibilities or handoffs across runtime components. A local fix
+usually needs no diagram.
+
+**Before drawing any diagram**, you must first read and follow the
+[diagram guidance](../agently-product-design/references/diagram-and-board.md)
+for format, drawing and verification. This includes a quick sketch made
+with text, arrows or a code block, even when you chose to add it yourself.
 
 ## Read by Need
 

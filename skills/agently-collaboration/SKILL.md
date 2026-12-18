@@ -30,10 +30,14 @@ Own how the coding agent communicates with people and preserves the current
 work across rounds. Apply alongside the task's professional method, regardless
 of framework. The domain Skill owns how to execute and accept that work.
 
-If a reader must piece together interacting paths or handoffs to understand
-a report, use the shared [diagram guidance](../agently-product-design/references/diagram-and-board.md)
-with the task owner. Reuse a suitable view already provided. Routine status
-updates need no extra figure.
+**Decide whether a diagram helps.** Show interacting paths or handoffs if the reader would otherwise have to
+piece them together across a report. Reuse a suitable view already provided.
+Routine updates need no extra figure.
+
+**Before drawing any diagram**, you must first read and follow the
+[diagram guidance](../agently-product-design/references/diagram-and-board.md)
+for format, drawing and verification. This includes a quick sketch made
+with text, arrows or a code block, even when you chose to add it yourself.
 
 ## Check the premises of a request before acting
 

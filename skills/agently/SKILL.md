@@ -53,11 +53,14 @@ execution and acceptance criteria; reuse one work record across them. If the
 companion is unavailable, follow the host's base guidance and existing task
 record; routing does not require installation or a new tracking system.
 
-Choose the technical owner and the reader's view independently. When a
-reader needs to trace interacting paths or responsibilities to understand
-the answer, read the [diagram guidance](../agently-product-design/references/diagram-and-board.md) and show those
-relationships alongside the technical explanation, even without a drawing
-request. Keep a simple answer or a code-only delivery focused.
+**Decide whether a diagram helps.** Choose the technical owner independently. Show interacting paths or
+responsibilities when the reader would have to piece them together.
+Simple answers and code-only requests need no extra diagram.
+
+**Before drawing any diagram**, you must first read and follow the
+[diagram guidance](../agently-product-design/references/diagram-and-board.md)
+for format, drawing and verification. This includes a quick sketch made
+with text, arrows or a code block, even when you chose to add it yourself.
 
 ## Workflow
 

@@ -46,12 +46,15 @@ verification, and repair without application-authored stage topology.
 - Direct Stage scopes, settlement, bridges, channels, or listeners use
   `agently-stage`.
 
-When explaining or designing how stages interact, show the flow if the
-reader would otherwise have to reconstruct dependencies, branches or timing
-from prose or code. Read the [diagram guidance](../agently-product-design/references/diagram-and-board.md)
-before drawing, even when the user did not ask for a picture. Trace what
-can proceed independently and what each consumer must wait for. A focused
-API answer or a request for code alone needs no extra diagram.
+**Decide whether a diagram helps.** When designing or explaining a flow, show how the stages connect if prose
+or code would leave the reader to reconstruct branches, dependencies or
+timing. Trace what can proceed independently and what each consumer must
+wait for. A focused API answer or code-only request needs no extra diagram.
+
+**Before drawing any diagram**, you must first read and follow the
+[diagram guidance](../agently-product-design/references/diagram-and-board.md)
+for format, drawing and verification. This includes a quick sketch made
+with text, arrows or a code block, even when you chose to add it yourself.
 
 ## Topology First
 
