@@ -169,6 +169,16 @@ Use this file as installation-time guidance after the skills are added into anot
   substring, regex, or snapshot-style text checks as the primary correctness
   signal for model-owned semantic content; keep them only as deterministic
   smoke gates for structure, routing, or presence checks.
+- Never tune a Skill to make a particular case pass. Apply this to routing,
+  instructions, references, examples, templates and evaluation criteria. For
+  incident-driven changes, identify the underlying decision and its conditions.
+  Check a different task where the same principle applies and one where the
+  correct action changes. If the only justification is the incident, keep it
+  as a regression case. Keep the original user input intact. Keep evaluation
+  rubrics and reference outputs out of the generation context. A worked
+  example reused for regression is not independent evidence of transfer.
+  Scope project conventions to the projects that own them. Preserve explicit
+  package defaults, actual interface contracts and user constraints.
 - Never promote literals or behavior from a single observed instance into
   normative prompt instruction. This includes entity literals, one-time input
   or environment state, historical incidents, test fixtures, and expected
