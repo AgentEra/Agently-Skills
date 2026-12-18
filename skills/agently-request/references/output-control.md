@@ -496,8 +496,10 @@ That older mismatch does not justify filler. Original declared validation
 remains authoritative, and completion confirmation does not prove general
 semantic exhaustiveness.
 
-For a compact rule-first business validator, see
-[`../examples/output-control-validate-runtime.py`](../examples/output-control-validate-runtime.py).
+The [runtime validation example](../examples/output-control-validate-runtime.py)
+checks a fixed protocol marker and allowed enum values. It does not establish
+whether a classification is correct. For a real decision, supply the relevant
+facts and criteria and evaluate the judgment independently of format checks.
 
 ## Anti-Patterns
 
