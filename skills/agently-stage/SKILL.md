@@ -31,9 +31,14 @@ process-local lifetime, call-shape bridging, replay channels, and local listener
 dispatch. These APIs are independently useful, while Agently also uses Stage as
 a private runtime mechanism.
 
-When understanding lifetime or event order requires following several
-participants over time, read the [diagram guidance](../agently-product-design/references/diagram-and-board.md)
-and show their interactions. Keep individual API answers brief.
+**Decide whether a diagram helps.** When understanding lifetime or event order requires following several
+participants over time, show their interactions. Keep individual API
+answers brief.
+
+**Before drawing any diagram**, you must first read and follow the
+[diagram guidance](../agently-product-design/references/diagram-and-board.md)
+for format, drawing and verification. This includes a quick sketch made
+with text, arrows or a code block, even when you chose to add it yourself.
 
 ## Read by Need
 
