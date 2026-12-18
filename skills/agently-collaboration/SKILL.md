@@ -30,14 +30,15 @@ Own how the coding agent communicates with people and preserves the current
 work across rounds. Apply alongside the task's professional method, regardless
 of framework. The domain Skill owns how to execute and accept that work.
 
-**Decide whether a diagram helps.** Show interacting paths or handoffs if the reader would otherwise have to
-piece them together across a report. Reuse a suitable view already provided.
-Routine updates need no extra figure.
+**Every process design, explanation or review must include a diagram in the
+same response**, even for a short linear sequence or an informal question
+about how to arrange steps. Complexity affects detail, never inclusion.
+Reuse a suitable view in the current deliverable. A status update alone needs no new diagram.
 
-**Before drawing any diagram**, you must first read and follow the
-[diagram guidance](../agently-product-design/references/diagram-and-board.md)
-for format, drawing and verification. This includes a quick sketch made
-with text, arrows or a code block, even when you chose to add it yourself.
+**Before drawing**, read and follow the shared
+[diagram guidance](../agently-product-design/references/diagram-and-board.md).
+Deliver the actual visual and inspect it. A list, code or text sketch alone
+does not satisfy the requirement. Honor explicit user format constraints.
 
 ## Check the premises of a request before acting
 

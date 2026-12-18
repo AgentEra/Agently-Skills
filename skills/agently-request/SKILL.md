@@ -37,14 +37,15 @@ For multi-round Prompt collaboration, use
 context, progress, decisions and handoffs; this Skill owns request execution
 and validation.
 
-**Decide whether a diagram helps.** Show the sequence when understanding a request requires tracing how
-inputs, streamed results and consumers interact. A field or parameter
-explanation alone usually needs only text.
+**Every process design, explanation or review must include a diagram in the
+same response**, even for a short linear sequence or an informal question
+about how to arrange steps. Complexity affects detail, never inclusion.
+Show the relevant inputs, events and consumers. An isolated parameter definition is not a flow.
 
-**Before drawing any diagram**, you must first read and follow the
-[diagram guidance](../agently-product-design/references/diagram-and-board.md)
-for format, drawing and verification. This includes a quick sketch made
-with text, arrows or a code block, even when you chose to add it yourself.
+**Before drawing**, read and follow the shared
+[diagram guidance](../agently-product-design/references/diagram-and-board.md).
+Deliver the actual visual and inspect it. A list, code or text sketch alone
+does not satisfy the requirement. Honor explicit user format constraints.
 
 ## Read by Need
 

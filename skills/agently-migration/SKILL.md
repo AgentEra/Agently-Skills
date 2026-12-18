@@ -31,14 +31,15 @@ translate class names one for one. Inventory the source's observable semantics,
 assign each to an Agently owner, and preserve those semantics with representative
 before/after evidence.
 
-**Decide whether a diagram helps.** Show corresponding paths or responsibilities before and after migration
-when readers need to trace a change across systems. Use a simple mapping
-when it fully explains the change.
+**Every process design, explanation or review must include a diagram in the
+same response**, even for a short linear sequence or an informal question
+about how to arrange steps. Complexity affects detail, never inclusion.
+When comparing workflows, make the before and after paths traceable. A name mapping alone may use a table.
 
-**Before drawing any diagram**, you must first read and follow the
-[diagram guidance](../agently-product-design/references/diagram-and-board.md)
-for format, drawing and verification. This includes a quick sketch made
-with text, arrows or a code block, even when you chose to add it yourself.
+**Before drawing**, read and follow the shared
+[diagram guidance](../agently-product-design/references/diagram-and-board.md).
+Deliver the actual visual and inspect it. A list, code or text sketch alone
+does not satisfy the requirement. Honor explicit user format constraints.
 
 ## Read the Source-Specific Map
 
