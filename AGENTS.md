@@ -41,6 +41,43 @@ Use this file as installation-time guidance after the skills are added into anot
 - Do not recommend archived catalog branches for new projects; they exist only
   for explicit rollback or historical inspection.
 
+## Reviewing reported Skill failures
+
+Prioritize the correctness and general usefulness of the Skill. Never tune a
+Skill to make a particular case pass. Apply this to routing, instructions,
+references, examples, templates and evaluation criteria.
+
+1. **Establish how the Skill was used.** Read the report and linked records
+   first. If the method is missing, ask the originating conversation how it
+   ran and judged the task before proposing a fix. Request only missing
+   evidence that matters, such as the original task and inputs, additional
+   instructions, invocation, version and guidance actually supplied, raw
+   output, or how the failure was observed. A file being available does not
+   prove it was read. If the method cannot be established, keep attribution
+   open and defer changes based on that report.
+2. **Check the evaluation independently.** Reconstruct the user's goal,
+   explicit preferences and constraints from the original request and
+   applicable contracts. Identify any extra assumptions introduced by the
+   caller, test setup or reviewer. Would a different answer satisfying the
+   same requirements be accepted? If a valid alternative fails only because
+   it differs from a preferred example, correct the evaluation. Preserve
+   explicit user requirements even when several other solutions are possible.
+3. **Locate the cause before editing.** Separate invocation or context
+   problems, biased criteria, model execution errors, and missing, ambiguous
+   or conflicting guidance. Causes may coexist. Trace each proposed Skill
+   change to the relevant instruction or omission and explain how it could
+   produce the failure. If the caller bypassed a clear rule, address the
+   usage problem. If ordinary use cannot find the rule, inspect routing
+   and disclosure. A wrong output alone does not justify a new rule.
+4. **Check transfer.** For a supported gap, derive the decision and the
+   conditions that change it. Check another task where the same principle
+   applies and one where the correct action differs. Keep case-specific facts
+   in regression tests and project conventions in their owning projects.
+   Preserve package defaults and interface contracts. Keep original prompts
+   intact and withhold rubrics and reference answers from generation. Reuse
+   of a worked example only tests regression. Record the evidence, attribution,
+   action or reason for no change, and what was actually verified.
+
 ## Coordinated Release Rules
 
 - For an Agently framework release, validate the main repository and companion repositories before merging or publishing.
@@ -169,16 +206,6 @@ Use this file as installation-time guidance after the skills are added into anot
   substring, regex, or snapshot-style text checks as the primary correctness
   signal for model-owned semantic content; keep them only as deterministic
   smoke gates for structure, routing, or presence checks.
-- Never tune a Skill to make a particular case pass. Apply this to routing,
-  instructions, references, examples, templates and evaluation criteria. For
-  incident-driven changes, identify the underlying decision and its conditions.
-  Check a different task where the same principle applies and one where the
-  correct action changes. If the only justification is the incident, keep it
-  as a regression case. Keep the original user input intact. Keep evaluation
-  rubrics and reference outputs out of the generation context. A worked
-  example reused for regression is not independent evidence of transfer.
-  Scope project conventions to the projects that own them. Preserve explicit
-  package defaults, actual interface contracts and user constraints.
 - Never promote literals or behavior from a single observed instance into
   normative prompt instruction. This includes entity literals, one-time input
   or environment state, historical incidents, test fixtures, and expected
