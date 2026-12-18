@@ -17,7 +17,11 @@ That means the same TriggerFlow design can power:
 - execution graphs derived from the workflow definition
 - runtime troubleshooting
 - exported JSON or YAML flow configs
-- Mermaid diagrams kept with project assets or review docs
+- Mermaid exports for tools and comparison of recorded structure
+
+Keep native exports as evidence of the definition. For a reader-facing
+explanation, follow the [diagram guidance](../../agently-product-design/references/diagram-and-board.md).
+Use a Mermaid deliverable only when explicitly requested.
 
 ## Design Rules
 

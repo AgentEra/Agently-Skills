@@ -31,6 +31,11 @@ translate class names one for one. Inventory the source's observable semantics,
 assign each to an Agently owner, and preserve those semantics with representative
 before/after evidence.
 
+If readers need to compare paths or ownership across systems to judge a
+migration, read the [diagram guidance](../agently-product-design/references/diagram-and-board.md) and show
+the corresponding relationships before and after. Use a simple mapping
+when it fully explains the change.
+
 ## Read the Source-Specific Map
 
 - LangChain agents, models, prompts, structured output, tools, retrieval, or

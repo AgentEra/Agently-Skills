@@ -31,6 +31,10 @@ process-local lifetime, call-shape bridging, replay channels, and local listener
 dispatch. These APIs are independently useful, while Agently also uses Stage as
 a private runtime mechanism.
 
+When understanding lifetime or event order requires following several
+participants over time, read the [diagram guidance](../agently-product-design/references/diagram-and-board.md)
+and show their interactions. Keep individual API answers brief.
+
 ## Read by Need
 
 - Stage scopes/backend selection, `StageHandle`, settlement, cancellation,
