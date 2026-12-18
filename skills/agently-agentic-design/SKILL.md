@@ -129,14 +129,17 @@ model-node definitions, execution effects, data completeness/redundancy, or
 model/Host division of work; do not require the phrase "Prompt review".
 First show the whole in-scope flow, highlighting model nodes, their duties and
 input/output handoffs alongside Host work. Read `references/model-request-topology.md`
-for the question-to-evidence checks. For a multi-stage design or explanation,
-show the flow without waiting for the reader to request a diagram. A simple
-factual answer usually needs only text.
+for the question-to-evidence checks.
 
-**Before drawing any diagram**, you must first read and follow the
-[diagram guidance](../agently-product-design/references/diagram-and-board.md)
-for format, drawing and verification. This includes a quick sketch made
-with text, arrows or a code block, even when you chose to add it yourself.
+**Every process design, explanation or review must include a diagram in the
+same response**, even for a short linear sequence or an informal question
+about how to arrange steps. Complexity affects detail, never inclusion.
+Keep request and Host handoffs visible. A single factual lookup is not a flow.
+
+**Before drawing**, read and follow the shared
+[diagram guidance](../agently-product-design/references/diagram-and-board.md).
+Deliver the actual visual and inspect it. A list, code or text sketch alone
+does not satisfy the requirement. Honor explicit user format constraints.
 Apply [Flow Presentation](references/model-request-topology.md#flow-presentation)
 to the technical relationships and inspect the delivered visual.
 

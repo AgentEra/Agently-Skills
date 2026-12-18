@@ -53,14 +53,15 @@ execution and acceptance criteria; reuse one work record across them. If the
 companion is unavailable, follow the host's base guidance and existing task
 record; routing does not require installation or a new tracking system.
 
-**Decide whether a diagram helps.** Choose the technical owner independently. Show interacting paths or
-responsibilities when the reader would have to piece them together.
-Simple answers and code-only requests need no extra diagram.
+**Every process design, explanation or review must include a diagram in the
+same response**, even for a short linear sequence or an informal question
+about how to arrange steps. Complexity affects detail, never inclusion.
+Choose the technical owner independently. For non-process questions, choose visuals by reader need.
 
-**Before drawing any diagram**, you must first read and follow the
-[diagram guidance](../agently-product-design/references/diagram-and-board.md)
-for format, drawing and verification. This includes a quick sketch made
-with text, arrows or a code block, even when you chose to add it yourself.
+**Before drawing**, read and follow the shared
+[diagram guidance](../agently-product-design/references/diagram-and-board.md).
+Deliver the actual visual and inspect it. A list, code or text sketch alone
+does not satisfy the requirement. Honor explicit user format constraints.
 
 ## Workflow
 
