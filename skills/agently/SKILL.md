@@ -53,6 +53,12 @@ execution and acceptance criteria; reuse one work record across them. If the
 companion is unavailable, follow the host's base guidance and existing task
 record; routing does not require installation or a new tracking system.
 
+Choose the technical owner and the reader's view independently. When a
+reader needs to trace interacting paths or responsibilities to understand
+the answer, read the [diagram guidance](../agently-product-design/references/diagram-and-board.md) and show those
+relationships alongside the technical explanation, even without a drawing
+request. Keep a simple answer or a code-only delivery focused.
+
 ## Workflow
 
 The following owner workflow applies to model-powered systems. For non-model

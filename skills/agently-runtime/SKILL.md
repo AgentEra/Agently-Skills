@@ -31,6 +31,10 @@ Use this Skill after the request or workflow owner is known. Use
 multi-stage progression must remain visible in the execution graph. Use
 `agently-stage` only for process-local lifetime and sync/async bridging.
 
+When readers need to trace responsibilities or handoffs across runtime
+components, read the [diagram guidance](../agently-product-design/references/diagram-and-board.md) and show
+the relevant boundaries or sequence. Skip extra visuals for local fixes.
+
 ## Read by Need
 
 - Execution selection, nested producers, run/rework/control, final validate,

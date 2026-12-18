@@ -54,6 +54,9 @@ A logical request expresses one application decision. A provider attempt is one
 try to satisfy it. Retries, repair, fallback, and provider failover create more
 attempts without necessarily creating more logical requests. Count both.
 
+The example below illustrates topology. For reader-facing diagrams follow
+[Flow Presentation](#flow-presentation), including its format rules.
+
 ```mermaid
 flowchart LR
   U["Upstream facts"] --> R1["Logical request R1"]
@@ -96,7 +99,7 @@ consequential proposed changes; grouping is not runtime node consolidation.
 ## Flow Presentation
 
 Presentation rules belong to `agently-product-design` when installed. For a
-flow-design deliverable, read its `references/diagram-and-board.md` before
+flow-design deliverable, read its [diagram guidance](../../agently-product-design/references/diagram-and-board.md) before
 choosing notation, layout and carrier, then inspect the rendered result using
 its path-based acceptance. This reference owns topology semantics; do not
 maintain a competing list of interchangeable fallback formats here.

@@ -30,6 +30,11 @@ Own how the coding agent communicates with people and preserves the current
 work across rounds. Apply alongside the task's professional method, regardless
 of framework. The domain Skill owns how to execute and accept that work.
 
+If a reader must piece together interacting paths or handoffs to understand
+a report, use the shared [diagram guidance](../agently-product-design/references/diagram-and-board.md)
+with the task owner. Reuse a suitable view already provided. Routine status
+updates need no extra figure.
+
 ## Check the premises of a request before acting
 
 For every instruction or requirement, distinguish what the user wants or has decided from what they report, what the evidence establishes, and what they infer or propose. A reported experience is evidence of that experience. A suggested cause, frequency or remedy can require separate verification. Treat a pointer to a source as a lead until you inspect what it supports. Honor explicit goals, preferences, constraints and authorization while checking any factual premises they depend on.

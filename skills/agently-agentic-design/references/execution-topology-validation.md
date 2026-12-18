@@ -336,8 +336,9 @@ behavior. Split the visual into overview and detail diagrams when full node
 contracts would make one graph unreadable; never drop the edge ledger or the
 cross-level edges between a block and its internal requests/Actions.
 
-Use distinct, labeled edge forms for values and signals/events. Mermaid line
-style is presentation only; the edge label and ledger remain authoritative.
+Use distinct, labeled edge forms for values and signals/events. Follow the
+[flow presentation guidance](model-request-topology.md#flow-presentation).
+The edge labels and ledger carry the meaning regardless of line style.
 
 ## Evaluation Procedure
 

@@ -37,6 +37,11 @@ For multi-round Prompt collaboration, use
 context, progress, decisions and handoffs; this Skill owns request execution
 and validation.
 
+When explaining a request requires tracing how inputs, streamed results
+and consumers interact, read the [diagram guidance](../agently-product-design/references/diagram-and-board.md)
+and show the relevant sequence. A field or parameter explanation alone
+usually needs only text.
+
 ## Read by Need
 
 - Independent model roles, image modes/direct output, audio task input, say or embed:

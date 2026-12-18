@@ -12,7 +12,9 @@ document for product and engineering review.
 
 Show the whole in-scope flow before the detail tables. Blue `MODEL` nodes do
 semantic work; labeled Host/user nodes own confirmation and deterministic work.
-This editable Mermaid diagram is one presentation option, not a required tool.
+The notation below illustrates the relationships. For delivery, follow the
+[flow presentation guidance](../../agently-agentic-design/references/model-request-topology.md#flow-presentation).
+Use Mermaid only on explicit request.
 
 ```mermaid
 flowchart LR
