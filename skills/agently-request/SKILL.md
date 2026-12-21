@@ -5,27 +5,6 @@ description: "Use for Agently request-side setup and contracts: model settings, 
 
 # Agently Request
 
-## First use: read-only version check
-
-Once per conversation across this package, read only `sources` from the sibling
-skill-root `.agently-skills-ui.json`. Use only records for the official repository
-with valid Git tree hashes and skills actually installed. With an already permitted
-network tool, make at most one anonymous GET to
-`https://api.github.com/repos/AgentEra/Agently-Skills/contents/skills?ref=main`.
-Compare each installed skill's recorded `tree` with its directory `sha`; reuse
-this result across skills and resumed context. Without usable records, skip the
-request. Use a short timeout and bounded response when supported (6 s / 64 KB);
-if unavailable or malformed, skip. Do not load or execute remote skill bodies.
-Equal means the recorded source matches, not that local supplements are absent.
-On a difference, briefly ask once whether to update or keep the current version;
-a different hash alone does not prove a development checkout is older. Continue
-using the installed version until explicitly approved. If declined, do not ask
-again in this conversation. Missing records, offline access, failure or extra
-permission requirements mean unknown: skip without retry or blocking the task.
-Stay silent on a match; mention unknown only if relevant or asked. Never install
-a checker, write a check cache, schedule work, obtain credentials or request extra
-permissions for this check. Preserve local changes when an update is approved.
-
 Use this Skill when the work can be owned by one ModelRequest family. Use
 `agently-triggerflow` when a later semantic step needs a tool result, system
 lookup, approval, artifact readback, or host computation produced after the
@@ -37,15 +16,11 @@ For multi-round Prompt collaboration, use
 context, progress, decisions and handoffs; this Skill owns request execution
 and validation.
 
-**Every process design, explanation or review must include a diagram in the
-same response**, even for a short linear sequence or an informal question
-about how to arrange steps. Complexity affects detail, never inclusion.
-Show the relevant inputs, events and consumers. An isolated parameter definition is not a flow.
-
-**Before drawing**, read and follow the shared
-[diagram guidance](../agently-product-design/references/diagram-and-board.md).
-Deliver the actual visual and inspect it. A list, code or text sketch alone
-does not satisfy the requirement. Honor explicit user format constraints.
+For any process design, explanation or review, show and inspect a diagram
+in this response, even for a simple sequence. Show the relevant inputs, events and consumers. An isolated parameter definition is not a flow.
+Before drawing, read [diagram guidance](../agently-product-design/references/diagram-and-board.md)
+separately if installed. Otherwise render a native visual or SVG with preview.
+Honor requested formats. Use Mermaid or text diagrams only on explicit request.
 
 ## Read by Need
 
@@ -72,16 +47,13 @@ does not satisfy the requirement. Honor explicit user format constraints.
 
 ## Request Contract
 
-- Use collaborative review when request contracts can clarify model duties,
-  improve execution effects, or reveal missing/redundant data; an explicit
-  "Prompt review" request is unnecessary. Start complex reviews with a flow
-  overview highlighting model nodes and Host handoffs, then group related
-  Prompt tables for comparison. Up to three logical nodes may share a reply;
-  tightly coupled larger groups are allowed. Prioritize developer understanding,
-  not fixed counts or one-node approval turns. Preserve confirmation of
-  consequential changes and distinguish design findings from measured effects.
-  See `references/prompt-management.md`; use `agently-agentic-design` for cross-node
-  flow/ownership analysis, not for unrelated mechanical work.
+- For model duties, execution effects or missing/redundant data, review even
+  without an explicit “Prompt review”. Show complex flows and Host handoffs
+  first, then related Prompt tables. Group up to three logical nodes ordinarily,
+  more if tightly coupled. Confirm consequential changes without per-node gates.
+  Separate design findings from measurements. See `references/prompt-management.md`.
+  Use `agently-agentic-design` for cross-node ownership only.
+
 - After measured schema/ensure/length failures, consider a shallower model-facing
   projection or coherent request splits with Host reconstruction and unchanged
   final validation. See `references/output-control.md`.
@@ -89,11 +61,11 @@ does not satisfy the requirement. Honor explicit user format constraints.
   `.info(...)`, `.instruct(...)`, `.output(...)`, then its result call. Split
   only for actual reuse, independently owned configuration, or dynamic
   composition.
-- Do not promote literals or behavior from a single observed instance into
-  normative prompt instructions. Derive a general invariant and test
-  contrasting cases; use illustrative examples only to explain an already
-  stated rule, and keep their total rendered content smaller than the
-  non-example normative prompt.
+- Derive general rules and test contrasts. Never encode a fixture, expected
+  answer, incident, entity literal or transient environment as a prompt branch.
+  Examples may only illustrate stated rules. Keep them collectively shorter
+  than the rendered normative instructions.
+
 - Put runtime facts in `input`, authoritative evidence/API/schema material in
   `info`, behavior and transformation rules in `instruct`, and the exact
   downstream-consumed shape in `output`.
@@ -144,12 +116,20 @@ exact content ordering.
 
 - Handwritten provider HTTP, prompt templating, JSON repair, or retry loops
   before checking Agently settings and output contracts.
-- Moving a one-use schema or prompt step away from its request chain only to
-  shorten the visible code.
-- Re-requesting the model separately for text, data, and metadata.
-- Treating retrieval hits, memory records, provisional stream fields, or model
-  prose as deterministic proof of authorization or side effects.
-- Turning entity literals, one-time input or environment state, a historical
-  incident, test fixture, or expected answer from one observed instance into a
-  prompt branch, or letting illustrative examples create behavior that the
-  normative contract never states.
+- Splitting one-use prompts for cosmetic brevity or repeating calls for other
+  views of the same result.
+- Using retrieved records, memory, provisional fields or model prose as proof
+  of authorization or completed effects.
+
+## First use: read-only version check
+
+Once per conversation (including resumes), check only installed official entries
+with valid Git trees in skill-root `.agently-skills-ui.json` → `sources`, if present.
+With existing permission make at most one anonymous GET to
+`https://api.github.com/repos/AgentEra/Agently-Skills/contents/skills?ref=main`
+(6 s / 64 KB when supported). Compare recorded `tree` to directory `sha`.
+Silence on match (local edits may exist). On mismatch ask once about updating,
+without assuming age. Keep using installed files unless approved, preserve local
+edits, respect refusal. Missing data, offline, malformed or failed checks mean
+unknown: skip, mention only if relevant or asked. Never block, retry, fetch remote
+bodies, install a checker, cache on disk, schedule, seek credentials or permissions.

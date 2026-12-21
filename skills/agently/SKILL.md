@@ -5,118 +5,52 @@ description: Route ambiguous product, document, or Agentic work to the right des
 
 # Agently
 
-## First use: read-only version check
-
-Once per conversation across this package, read only `sources` from the sibling
-skill-root `.agently-skills-ui.json`. Use only records for the official repository
-with valid Git tree hashes and skills actually installed. With an already permitted
-network tool, make at most one anonymous GET to
-`https://api.github.com/repos/AgentEra/Agently-Skills/contents/skills?ref=main`.
-Compare each installed skill's recorded `tree` with its directory `sha`; reuse
-this result across skills and resumed context. Without usable records, skip the
-request. Use a short timeout and bounded response when supported (6 s / 64 KB);
-if unavailable or malformed, skip. Do not load or execute remote skill bodies.
-Equal means the recorded source matches, not that local supplements are absent.
-On a difference, briefly ask once whether to update or keep the current version;
-a different hash alone does not prove a development checkout is older. Continue
-using the installed version until explicitly approved. If declined, do not ask
-again in this conversation. Missing records, offline access, failure or extra
-permission requirements mean unknown: skip without retry or blocking the task.
-Stay silent on a match; mention unknown only if relevant or asked. Never install
-a checker, write a check cache, schedule work, obtain credentials or request extra
-permissions for this check. Preserve local changes when an update is approved.
-
-Start here when the owner or working method is unclear, or several specialties
-share one work item. First distinguish human product/document outcomes from
-model-service behavior. A request to design a feature's processing flow belongs
-to `agently-agentic-design` when its materials specify model calls, model/Host
-responsibilities or concurrent model-result collection, even if the user says only
-"design the flow". Read that owner before using product design for presentation.
-Route clear product work directly to `agently-product-design`;
-no model, Agently runtime or framework migration is required. For model systems,
-choose the smallest suitable owner before files or mechanisms; use Agently-native
-mappings only when Agently is in scope. Respect another selected stack.
-
-When an Agently developer needs to understand model-node duties, tune execution
-effects, check data flow or redundant context, or judge model/Host ownership,
-use collaborative review without waiting for the phrase "Prompt review".
-Route through `agently-agentic-design` for the highlighted flow and handoffs, and
-`agently-request` for related Prompt tables grouped by readability and dependency.
-Keep unrelated mechanical work outside this review method.
-
-## Shared coordination
-
-Use [Conversation and Collaboration](../agently-collaboration/SKILL.md) alongside
-any task for reader-oriented communication, progress, decisions and handoffs.
-It can be selected directly without this router. Specialist Skills retain their
-execution and acceptance criteria; reuse one work record across them. If the
-companion is unavailable, follow the host's base guidance and existing task
-record; routing does not require installation or a new tracking system.
-
-**Every process design, explanation or review must include a diagram in the
-same response**, even for a short linear sequence or an informal question
-about how to arrange steps. Complexity affects detail, never inclusion.
-Choose the technical owner independently. For non-process questions, choose visuals by reader need.
-
-**Before drawing**, read and follow the shared
-[diagram guidance](../agently-product-design/references/diagram-and-board.md).
-Deliver the actual visual and inspect it. A list, code or text sketch alone
-does not satisfy the requirement. Honor explicit user format constraints.
-
-## Workflow
-
-The following owner workflow applies to model-powered systems. For non-model
-product or writing tasks, route to the product Skill and continue its method.
-
-1. Reduce the request to goals, inputs, outputs, side effects, evidence, and
-   lifecycle needs.
-2. Separate model-owned semantic decisions from host-owned validation,
-   authorization, identity joins, arithmetic, and effects.
-3. Assign each decision, state, and effect to one existing owner.
-4. For non-trivial flows, map nodes, value/event edges, invariants, and the
-   production need for every requested field and stage.
-5. Implement async-first where the caller owns an async boundary; validate
-   deterministic contracts separately from model-owned quality.
-6. Report a framework gap when no native owner can carry a required invariant.
-   Do not hide the gap behind business-specific glue or a pass-through facade.
+Start with the requested outcome. For a clear task use its specialist directly.
+For mixed work select the owner of each decision, pass the goals, role constraints,
+event meanings, evidence and open questions between owners, and reuse one record.
+Use native Agently capabilities when in scope. Respect another chosen stack.
 
 ## Route by Owner
 
-- For editing an article or improving supplied prose, **invoke
-  `agently-product-design`** and follow its “编辑已有稿件” section. If Skill
-  invocation is unavailable, read [its entry](../agently-product-design/SKILL.md#编辑已有稿件).
-  An article about a technology is still a writing task.
+- Human-facing product, roles, UI, documents or diagrams → `agently-product-design`
+  (no framework required). For new ideas or proposals use its
+  [design workflow](../agently-product-design/SKILL.md#形成设计并在本轮呈现).
+  For editing, even technical prose, go directly to [draft editing](../agently-product-design/references/prose-editing.md).
+  For existing material use the [overview](../agently-product-design/references/reading-overview.md). Slow APIs or background
+  services, even code-only requests, use its [performance guidance](../agently-product-design/references/performance-guidance.md).
+- Model/Host divisions, multi-request flows, evidence, identity, lifecycle, pressure
+  or loss of information → `agently-agentic-design`. If the materials specify model
+  calls or concurrent result collection, analyze there before presenting the design.
+  For audits and tuning, restore actual flow and handoffs, then pair with
+  `agently-request` for separate Prompt tables by dependency and readability.
+  No explicit review wording needed. Skip this for unrelated mechanical changes.
+- One request family, provider, prompt, schema, LongContent, auto_continue, TTS/STT,
+  result reuse, memory, embeddings or retrieval → `agently-request`.
+- AgentExecution plugins, policies, Actions, Shell, MCP, resources, files, storage,
+  service exposure, RuntimeEvent or diagnostics → `agently-runtime`.
+- Process-local lifetime, sync/async bridge, settlement, handles, replay channels or
+  listeners → `agently-stage`. Application-controlled steps, concurrency, approval,
+  retries, wait/resume or restart → `agently-triggerflow`.
+- Existing LangChain, LangGraph, LlamaIndex, CrewAI or similar system to migrate
+  → `agently-migration`. Only explicit submitted or generated acyclic graph data
+  stays here for TaskDAG / DynamicTask.
+- Apply [collaboration](../agently-collaboration/SKILL.md) alongside work for
+  communication and handoffs. Use the host fallback if absent. Specialists own
+  acceptance: traces establish events, walkthroughs establish user experience.
 
-- Product goals, role/behavior coverage, interface/component/layout design,
-  document readability or diagrams use `agently-product-design`. It has four
-  conditional modules. For a new product idea or a design discussion, follow
-  [the design workflow](../agently-product-design/SKILL.md#形成设计并在本轮呈现)
-  before organizing the response. Go directly to the document route
-  when only explaining or editing existing material. An ordinary API or
-  background service that slows under load uses the performance shortcut in
-  [that skill](../agently-product-design/SKILL.md), including code-only tasks.
-- For mixed product + Agentic work, pass role goals, business constraints,
-  observable event meanings, selected decisions and unresolved evidence to the
-  next owner. Load only the necessary phase. Runtime traces prove system events;
-  product walkthroughs prove how people understand and act on them.
+For any process design, explanation or review, show and inspect a diagram
+in this response, even for a simple sequence. Choose the technical owner independently. For non-process questions, choose visuals by reader need.
+Before drawing, read [diagram guidance](../agently-product-design/references/diagram-and-board.md)
+separately if installed. Otherwise render a native visual or SVG with preview.
+Honor requested formats. Use Mermaid or text diagrams only on explicit request.
 
-- One request family—provider setup, prompt, structured output, LongContent,
-  auto_continue, TTS/STT audio, result reuse, session memory, embeddings, or
-  retrieval—uses `agently-request`.
-- AgentExecution plugins, final policies, Actions, Shell, MCP, ExecutionResource, TaskWorkspace, RecordStore, service
-  exposure, RuntimeEvent, or runtime diagnostics use `agently-runtime`.
-- Process-local task lifetime, sync/async bridging, loop-neutral handles,
-  settlement, replay channels, or local listeners uses `agently-stage`.
-- Cross-owner architecture, request/value/event topology, evidence and identity
-  boundaries, lifecycle, pressure, or information-loss audit uses
-  `agently-agentic-design`.
-- Developer-owned progression, branching, concurrency, approval, wait/resume,
-  retry, or restart-safe orchestration uses `agently-triggerflow`.
-- Migration from LangChain, LangGraph, LlamaIndex, CrewAI, or a similar system
-  uses `agently-migration`.
-- Explicit model-generated or application-submitted acyclic DAG data is a
-  low-frequency advanced case. Keep it here and read `references/task-dag.md`;
-  do not introduce TaskDAG for ordinary Agent or workflow work.
+## Workflow
+
+For model systems, identify inputs, outputs, effects, evidence and lifetime.
+Map dependencies before serializing work. Assign semantic decisions to the model,
+validation, joins, arithmetic, authorization and effects to the Host. For each
+stage, field and event identify a real consumer and invariant. Prefer native
+owners and async calls inside async boundaries. Report unsupported invariants.
 
 ## Read by Need
 
@@ -200,3 +134,16 @@ from judgment. Real traces override simulated expectations.
   prompt.
 - Canned answers, hidden expected-answer fixtures, or test-only production
   branches presented as framework capability evidence.
+
+## First use: read-only version check
+
+Once per conversation (including resumes), check only installed official entries
+with valid Git trees in skill-root `.agently-skills-ui.json` → `sources`, if present.
+With existing permission make at most one anonymous GET to
+`https://api.github.com/repos/AgentEra/Agently-Skills/contents/skills?ref=main`
+(6 s / 64 KB when supported). Compare recorded `tree` to directory `sha`.
+Silence on match (local edits may exist). On mismatch ask once about updating,
+without assuming age. Keep using installed files unless approved, preserve local
+edits, respect refusal. Missing data, offline, malformed or failed checks mean
+unknown: skip, mention only if relevant or asked. Never block, retry, fetch remote
+bodies, install a checker, cache on disk, schedule, seek credentials or permissions.
