@@ -44,6 +44,54 @@ class SkillUIInstallTests(unittest.TestCase):
         self.git('add', '.')
         self.git('commit', '-m', 'Fixture')
 
+    def install_with_nested_example(self):
+        template = next((self.root / 'skills/agently/assets').rglob('SKILL.md.in'))
+        old = template.with_suffix('')
+        template.rename(old)
+        installer.apply(self.root, self.dest, skills=['agently'])
+        old.rename(template)
+        return old.relative_to(self.root / 'skills')
+
+    def test_template_migration_only_retires_unchanged_managed_example(self):
+        legacy = self.install_with_nested_example()
+        original = self.snapshot()
+        installer.apply(self.root, self.dest, skills=['agently'], dry_run=True)
+        self.assertEqual(original, self.snapshot())
+        result = installer.apply(self.root, self.dest, skills=['agently'])
+        self.assertFalse((self.dest / legacy).exists())
+        self.assertEqual((Path(result['backup']) / 'files' / legacy).read_bytes(), original[str(legacy)])
+        self.assertTrue((self.dest / (str(legacy) + '.in')).is_file())
+        self.assertEqual(list(self.dest.rglob('SKILL.md')), [self.dest / 'agently/SKILL.md'])
+        self.assertFalse(installer.apply(self.root, self.dest, skills=['agently'])['changed_files'])
+
+    def test_template_migration_preserves_local_example(self):
+        legacy = self.install_with_nested_example()
+        (self.dest / legacy).write_text('user edits')
+        result = installer.apply(self.root, self.dest, skills=['agently'])
+        self.assertIn(str(legacy), result['preserved_local_files'])
+        self.assertEqual((self.dest / legacy).read_text(), 'user edits')
+
+    def test_template_migration_leaves_untracked_entry_and_ui_only_install_alone(self):
+        legacy = self.install_with_nested_example()
+        target = self.dest / legacy
+        installer.apply(self.root, self.dest, skills=['agently'], ui_only=True)
+        self.assertTrue(target.exists())
+        baseline = self.dest / installer.STATE_FILE
+        state = json.loads(baseline.read_text())
+        state['files'].pop(str(legacy))
+        baseline.write_text(json.dumps(state))
+        result = installer.apply(self.root, self.dest, skills=['agently'])
+        self.assertIn(str(legacy), result['preserved_local_files'])
+        self.assertTrue(target.exists())
+
+    def test_template_migration_rolls_back_on_failure(self):
+        self.install_with_nested_example()
+        before = self.snapshot()
+        with mock.patch.object(installer.os, 'replace', side_effect=OSError('failed write')):
+            with self.assertRaises(OSError):
+                installer.apply(self.root, self.dest, skills=['agently'])
+        self.assertEqual(before, self.snapshot())
+
     def test_verified_sources_survive_ui_only_and_partial_install(self):
         self.prepare_git_source()
         name = 'agently-product-design'
@@ -84,10 +132,17 @@ class SkillUIInstallTests(unittest.TestCase):
         self.git('remote', 'set-url', 'origin', 'https://example.invalid/fork')
         self.assertIsNone(installer.source_revision(self.root, name, installer.source_files(self.root, name)))
 
+    def test_writing_entry_installs_its_shared_methods(self):
+        result = installer.apply(self.root, self.dest, 'zh-CN', skills=['agently-writing-and-editing'])
+        self.assertEqual(result['skills'], ['agently-product-design', 'agently-writing-and-editing'])
+        self.assertEqual(self.ui('agently-writing-and-editing')['interface']['display_name'], 'Agently 写作与解读')
+        for filename in ['prose-editing.md', 'reading-overview.md']:
+            self.assertTrue((self.dest / 'agently-product-design/references' / filename).is_file())
+
     def test_default_install_and_identities(self):
         result = installer.apply(self.root, self.dest)
         self.assertEqual(result['locale'], 'en')
-        self.assertEqual(len(result['skills']), 9)
+        self.assertEqual(len(result['skills']), 10)
         self.assertFalse((self.dest / 'agently-design').exists())
         for name in result['skills']:
             self.assertEqual((self.dest / name / 'SKILL.md').read_bytes(), (self.root / 'skills' / name / 'SKILL.md').read_bytes())

@@ -11,6 +11,7 @@ SKILLS = ROOT / "skills"
 PUBLIC_SKILLS = {
     "agently-collaboration",
     "agently-product-design",
+    "agently-writing-and-editing",
     "agently-design",
     "agently",
     "agently-agentic-design",

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agently Writing and Editing"
+  short_description: "Revise an author’s draft or explain material for a reader"
+  default_prompt: "Use $agently-writing-and-editing to edit my draft or explain the material for my intended readers."

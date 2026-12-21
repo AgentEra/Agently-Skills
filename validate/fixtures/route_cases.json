@@ -1368,6 +1368,46 @@
           "agently-product-design"
         ]
       ]
+    },
+    {
+      "id": "edit-draft-zh",
+      "scenario_id": "document-purpose",
+      "locale": "zh",
+      "intent_style": "edit-draft-zh",
+      "query": "这是开班讲稿。帮我润色，校对不自然的术语和翻译。",
+      "installed_skills": [
+        "agently-writing-and-editing",
+        "agently-product-design"
+      ],
+      "expected_route_paths": [
+        [
+          "agently-writing-and-editing"
+        ],
+        [
+          "agently-writing-and-editing",
+          "agently-product-design"
+        ]
+      ]
+    },
+    {
+      "id": "interpret-results-zh",
+      "scenario_id": "document-purpose",
+      "locale": "zh",
+      "intent_style": "interpret-results-zh",
+      "query": "这份报告里到底试了哪些调整？哪些有效，哪些还需要我判断？",
+      "installed_skills": [
+        "agently-writing-and-editing",
+        "agently-product-design"
+      ],
+      "expected_route_paths": [
+        [
+          "agently-writing-and-editing"
+        ],
+        [
+          "agently-writing-and-editing",
+          "agently-product-design"
+        ]
+      ]
     }
   ]
 }

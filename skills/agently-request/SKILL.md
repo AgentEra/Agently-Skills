@@ -52,7 +52,10 @@ Honor requested formats. Use Mermaid or text diagrams only on explicit request.
   first, then related Prompt tables. Group up to three logical nodes ordinarily,
   more if tightly coupled. Confirm consequential changes without per-node gates.
   Separate design findings from measurements. See `references/prompt-management.md`.
-  Use `agently-agentic-design` for cross-node ownership only.
+  When the answer depends on what passed between requests, first use the
+  [existing-flow review](../agently-agentic-design/SKILL.md#review-an-existing-flow-or-evaluate-a-change)
+  to reconstruct the handoffs. Keep each current request and observed return
+  distinct from the proposed changes. Handle isolated request mechanics here.
 
 - After measured schema/ensure/length failures, consider a shallower model-facing
   projection or coherent request splits with Host reconstruction and unchanged
