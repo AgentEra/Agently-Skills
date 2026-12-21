@@ -9,7 +9,7 @@ Documentation: [English](https://agently.tech/docs/en/) |
 ## Compatibility
 
 The current catalog is generation `v3`, aligned with Agently
-`4.1.4.13`. It contains nine canonical skills plus one deprecated forwarding entry. The product-design and collaboration Skills have no Agently runtime dependency.
+`4.1.4.13`. It contains ten canonical skills plus one deprecated forwarding entry. The product-design, writing and collaboration Skills have no Agently runtime dependency.
 
 Historical catalogs are frozen on archive branches:
 
@@ -29,6 +29,7 @@ historical inspection, not new installations.
 - `agently-agentic-design` - design and audit non-trivial systems across owner layers,
   request/value/event topology, evidence, identity, lifecycle, pressure, and
   observability.
+- `agently-writing-and-editing` - Edit an existing draft or explain a document for its reader. Uses the shared methods in `agently-product-design`.
 - `agently-product-design` - framework-independent product/solution design, role and behavior coverage, UI experience and document expression; four conditional modules.
 - `agently-design` - deprecated forwarding entry to `agently-agentic-design`; inspect and retire on the next update.
 - `agently-request` - configure model requests, prompts, structured output,
@@ -55,11 +56,11 @@ The former `app-design-method` is now `agently-product-design`, without an old-n
 
 ## Install
 
-Standard local installations select the canonical `app`, `migration`, `product-design` and/or `collaboration` bundles; `design-compat` is only for an explicitly needed old caller. Before updating, compare local changes and preserve useful development supplements with a declared feature/version, capability check and known evidence limits. Do not treat preview guidance as released support. Retire redundant local aliases after a recoverable backup; keep distinct host-specific workflows. Spotkit is an optional external illustration Skill used by product design, not a required Agently dependency.
+Standard local installations select the canonical `app`, `migration`, `product-design`, `writing` and/or `collaboration` bundles; `design-compat` is only for an explicitly needed old caller. Before updating, compare local changes and preserve useful development supplements with a declared feature/version, capability check and known evidence limits. Do not treat preview guidance as released support. Retire redundant local aliases after a recoverable backup; keep distinct host-specific workflows. Spotkit is an optional external illustration Skill used by product design, not a required Agently dependency.
 
 ### Codex display language
 
-The nine canonical skills share one [English/Chinese UI dictionary](locales/skill-ui.json). Shipped metadata uses English; technical skill IDs and invocation names stay unchanged. Codex reads one static display name, so this tool selects the language at installation/update time rather than following each conversation's language.
+The ten canonical skills share one [English/Chinese UI dictionary](locales/skill-ui.json). Shipped metadata uses English; technical skill IDs and invocation names stay unchanged. Codex reads one static display name, so this tool selects the language at installation/update time rather than following each conversation's language.
 
 From a checkout of the version you intend to install, using Python 3.10+ with PyYAML:
 
@@ -69,9 +70,9 @@ python scripts/install.py
 python scripts/install.py --locale en --ui-only
 ```
 
-The first command installs/updates all nine canonical skills in `$CODEX_HOME/skills` (or `~/.codex/skills`) with Chinese UI. The second reuses the saved language. The third changes only existing skills' UI to English. Use `--skills agently-product-design` for a standalone install, `--dest PATH` for another skill root, and `--dry-run` to inspect changes.
+The first command installs/updates all ten canonical skills in `$CODEX_HOME/skills` (or `~/.codex/skills`) with Chinese UI. The second reuses the saved language. The third changes only existing skills' UI to English. Use `--skills agently-product-design` for a standalone install, `--dest PATH` for another skill root, and `--dry-run` to inspect changes.
 
-The root-level `.agently-skills-ui.json` stores the language and managed-file baselines. Existing policy, dependencies, icons and other UI fields remain intact. First adoption preserves differing local files as supplements; subsequent upstream changes update unchanged files and stop before writing on overlapping local changes. No untracked files or retired aliases are deleted. A backup and receipt are saved beside the target skill root in `skill-update-backups/`. This tool installs from the checkout; it does not fetch remote updates. After using another installer, run `--ui-only` to reapply your saved language.
+The root-level `.agently-skills-ui.json` stores the language and managed-file baselines. Existing policy, dependencies, icons and other UI fields remain intact. First adoption preserves differing local files as supplements; subsequent upstream changes update unchanged files and stop before writing on overlapping local changes. Example skills ship as templates so they stay out of the host catalog. During an upgrade, the installer backs up and removes an old nested entry only if a matching template exists and the entry still matches its managed baseline. Edited and untracked entries are listed under `preserved_local_files` and may remain discoverable. No untracked files or retired aliases are deleted. A backup and receipt are saved beside the target skill root in `skill-update-backups/`. This tool installs from the checkout; it does not fetch remote updates. After using another installer, run `--ui-only` to reapply your saved language.
 
 Maintainers edit the dictionary, run `python scripts/install.py --write-defaults`, and validate with `--check` plus `python -m unittest discover -s validate -p test_skill_ui_install.py`. Avoid changing SKILL.md identities to translate the interface.
 
@@ -178,3 +179,5 @@ Install product design independently from a checkout containing this migration; 
 ```bash
 npx skills add . --agent "$AGENT" --skill agently-product-design -y
 ```
+
+For writing and document analysis, `python scripts/install.py --skills agently-writing-and-editing` also installs the shared product-design methods. With other installers, select both skills.

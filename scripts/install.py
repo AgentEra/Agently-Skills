@@ -175,6 +175,11 @@ def apply(root: Path, dest: Path, locale: str | None = None, skills: list[str] |
                       [n for n in entries if not ui_only or (dest / n / 'SKILL.md').exists()])
     if not selected or len(selected) != len(set(selected)) or not set(selected) <= set(entries):
         raise ValueError('Select one or more unique canonical skill names')
+    if skills is not None and not ui_only:
+        bundles = json.loads((root / 'bundles/manifest.json').read_text())['bundles']
+        for bundle in bundles:
+            if bundle['kind'] == 'addon' and bundle['id'] != 'design-compat' and bundle['entry_skill'] in selected:
+                selected = sorted(set(selected).union(bundle['active_skills']))
     changes, originals, preserved, conflicts = {}, {}, [], []
     baselines = dict(state['files'])
     sources = dict(state.get('sources', {}))
@@ -192,6 +197,22 @@ def apply(root: Path, dest: Path, locale: str | None = None, skills: list[str] |
                 sources.pop(name, None)
             else:
                 sources[name] = revision
+            # A bundled example may become a template to keep it out of host
+            # discovery. Retire only a tracked, unchanged nested entry. An
+            # untracked or edited local package remains the user's to manage.
+            for template in files:
+                if not template.endswith('/SKILL.md.in'):
+                    continue
+                legacy = template.removesuffix('.in')
+                if legacy == f'{name}/SKILL.md' or legacy in files:
+                    continue
+                current = read_file(dest, legacy)
+                if current is not None:
+                    if baselines.get(legacy) != digest(current):
+                        preserved.append(legacy)
+                        continue
+                    changes[legacy], originals[legacy] = None, current
+                baselines.pop(legacy, None)
             for relative, incoming in files.items():
                 if relative.endswith('/agents/openai.yaml'):
                     continue
@@ -245,6 +266,10 @@ def apply(root: Path, dest: Path, locale: str | None = None, skills: list[str] |
             target = dest / relative
             if read_file(dest, relative) != originals[relative]:
                 raise ValueError(f'File changed before write: {relative}')
+            if changes[relative] is None:
+                target.unlink()
+                written.append(relative)
+                continue
             target.parent.mkdir(parents=True, exist_ok=True)
             with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as handle:
                 temporary = Path(handle.name)

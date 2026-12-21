@@ -5,19 +5,24 @@ description: Route ambiguous product, document, or Agentic work to the right des
 
 # Agently
 
-Start with the requested outcome. For a clear task use its specialist directly.
-For mixed work select the owner of each decision, pass the goals, role constraints,
-event meanings, evidence and open questions between owners, and reuse one record.
-Use native Agently capabilities when in scope. Respect another chosen stack.
+## 先确定交付物，再进入专业方法
+
+沿用用户指定的格式和范围。短追问接续前面正在做的事。按用户要判断的问题执行，混合任务共享目标、角色、证据和未决条件，尊重已选技术栈。
+
+**应用设计** → [应用设计方法](../agently-product-design/SKILL.md)。还在确定功能或操作的需求、讨论与整理都属于设计。先把方案画出来，再据图说明。讨论阶段用草图，深度以支持当前判断为准。
+- 界面交互交付一张能对照操作前后界面的图。读者应能在图上找到触发控件，判断哪里改变、什么保留。
+- 架构设计用图说明职责边界和依赖。单纯概念问答按需配图。
+
+**文稿与解读** → [写作与解读](../agently-writing-and-editing/SKILL.md)。修订作者稿件用[编辑方法](../agently-product-design/references/prose-editing.md)。帮助读者理解材料、作出判断用[长文解读](../agently-product-design/references/reading-overview.md)。未安装入口时直接使用可用的方法。
+
+**凡是设计、讲解或审核流程，都交付流程图**，简单流程也一样。选择技术指导和画图可以同时进行。
+
+绘图时先单独读[画板指导](../agently-product-design/references/diagram-and-board.md)。在工作区生成 SVG，渲染并打开检查，把确认过的图嵌入本次回复。也可以用宿主原生图形。只有用户明确指定才用 Mermaid 或字符图。
 
 ## Route by Owner
 
-- Human-facing product, roles, UI, documents or diagrams → `agently-product-design`
-  (no framework required). For new ideas or proposals use its
-  [design workflow](../agently-product-design/SKILL.md#形成设计并在本轮呈现).
-  For editing, even technical prose, go directly to [draft editing](../agently-product-design/references/prose-editing.md).
-  For existing material use the [overview](../agently-product-design/references/reading-overview.md). Slow APIs or background
-  services, even code-only requests, use its [performance guidance](../agently-product-design/references/performance-guidance.md).
+- For slow APIs or background services, even code-only requests, use
+  [performance guidance](../agently-product-design/references/performance-guidance.md).
 - Model/Host divisions, multi-request flows, evidence, identity, lifecycle, pressure
   or loss of information → `agently-agentic-design`. If the materials specify model
   calls or concurrent result collection, analyze there before presenting the design.
@@ -38,19 +43,14 @@ Use native Agently capabilities when in scope. Respect another chosen stack.
   communication and handoffs. Use the host fallback if absent. Specialists own
   acceptance: traces establish events, walkthroughs establish user experience.
 
-For any process design, explanation or review, show and inspect a diagram
-in this response, even for a simple sequence. Choose the technical owner independently. For non-process questions, choose visuals by reader need.
-Before drawing, read [diagram guidance](../agently-product-design/references/diagram-and-board.md)
-separately if installed. Otherwise render a native visual or SVG with preview.
-Honor requested formats. Use Mermaid or text diagrams only on explicit request.
-
 ## Workflow
 
 For model systems, identify inputs, outputs, effects, evidence and lifetime.
 Map dependencies before serializing work. Assign semantic decisions to the model,
 validation, joins, arithmetic, authorization and effects to the Host. For each
 stage, field and event identify a real consumer and invariant. Prefer native
-owners and async calls inside async boundaries. Report unsupported invariants.
+owners and async calls inside async boundaries. Report unsupported invariants
+without hiding them behind a pass-through facade or case-specific glue.
 
 ## Read by Need
 

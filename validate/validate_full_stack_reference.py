@@ -24,7 +24,7 @@ EXPECTED_FILES = {
     "actions/growth.py",
     "actions/sandbox/calculate_growth.py",
     "skills/install_local.py",
-    "skills/local/analysis-writing/SKILL.md",
+    "skills/local/analysis-writing/SKILL.md.in",
     "resources/metrics.json",
     "trace_log.py",
     "services/contracts.py",
@@ -112,6 +112,7 @@ def main() -> None:
         for relative_path in sorted(actual_files)
         if (REFERENCE_ASSET / relative_path).suffix
         in {".json", ".md", ".py", ".txt", ".yaml", ".yml"}
+        or relative_path.endswith("/SKILL.md.in")
         or relative_path == ".gitignore"
     ]
     forbidden_text_hits: list[str] = []

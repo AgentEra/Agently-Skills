@@ -22,7 +22,7 @@ EXPECTED_FILES = {
     "actions/growth.py",
     "actions/sandbox/calculate_growth.py",
     "skills/install_local.py",
-    "skills/local/analysis-writing/SKILL.md",
+    "skills/local/analysis-writing/SKILL.md.in",
     "services/contracts.py",
     "services/api.py",
     "services/mcp_server.py",

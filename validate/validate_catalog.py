@@ -19,6 +19,7 @@ IMPLEMENTATION_FIXTURES = ROOT / "validate" / "fixtures" / "implementation_cases
 EXPECTED_SKILLS = {
     "agently-collaboration",
     "agently-product-design",
+    "agently-writing-and-editing",
     "agently-design",
     "agently",
     "agently-agentic-design",
@@ -206,6 +207,12 @@ def text_files_for_retired_id_check() -> list[Path]:
 
 
 def validate_frontmatter(failures: list[str], passes: list[str]) -> None:
+    nested = sorted(
+        str(path.relative_to(SKILLS)) for path in SKILLS.rglob("SKILL.md")
+        if path.parent.parent != SKILLS
+    )
+    check("no_nested_skill_entries", not nested,
+          f"embedded examples must stay out of host skill discovery: {nested}", failures, passes)
     for skill_name in sorted(EXPECTED_SKILLS):
         skill_md = SKILLS / skill_name / "SKILL.md"
         check(f"{skill_name}_entry", skill_md.is_file(), "SKILL.md exists", failures, passes)
@@ -243,7 +250,7 @@ def validate_catalog_sets(failures: list[str], passes: list[str]) -> None:
         for skill in bundle.get("active_skills", [])
     }
 
-    check("catalog_directory_exact", actual == EXPECTED_SKILLS, "skills directory is the exact nine canonical skills plus one deprecated entry", failures, passes)
+    check("catalog_directory_exact", actual == EXPECTED_SKILLS, "skills directory is the exact ten canonical skills plus one deprecated entry", failures, passes)
     check("readme_en_unique", len(readme_en) == len(set(readme_en)), "README catalog entries are unique", failures, passes)
     check("readme_zh_unique", len(readme_zh) == len(set(readme_zh)), "README_CN catalog entries are unique", failures, passes)
     check("readme_en_exact", set(readme_en) == EXPECTED_SKILLS, "README catalog equals the public catalog", failures, passes)

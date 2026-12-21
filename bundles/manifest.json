@@ -90,6 +90,20 @@
       "recommended_install_order": [
         "agently-collaboration"
       ]
+    },
+    {
+      "id": "writing",
+      "kind": "addon",
+      "purpose": "Edit a draft or explain existing material with the shared product-design methods.",
+      "entry_skill": "agently-writing-and-editing",
+      "active_skills": [
+        "agently-writing-and-editing",
+        "agently-product-design"
+      ],
+      "recommended_install_order": [
+        "agently-writing-and-editing",
+        "agently-product-design"
+      ]
     }
   ]
 }

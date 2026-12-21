@@ -47,6 +47,11 @@
         "display_name": "Agently Conversation & Collaboration",
         "short_description": "Explain tasks, progress, decisions and handoffs clearly",
         "default_prompt": "Use $agently-collaboration to explain the current task and outcome, maintain its complete plan and report meaningful progress."
+      },
+      "agently-writing-and-editing": {
+        "display_name": "Agently Writing and Editing",
+        "short_description": "Revise an author’s draft or explain material for a reader",
+        "default_prompt": "Use $agently-writing-and-editing to edit my draft or explain the material for my intended readers."
       }
     },
     "zh-CN": {
@@ -94,6 +99,11 @@
         "display_name": "Agently 会话协作与表达",
         "short_description": "先讲清当前任务与核心进展，分层表达成果，维护完整任务板、决策和交接",
         "default_prompt": "使用 $agently-collaboration 讲清当前任务与核心进展，维护完整任务板，分层说明成果、依据和下一步。"
+      },
+      "agently-writing-and-editing": {
+        "display_name": "Agently 写作与解读",
+        "short_description": "润色改写作者的稿件，或解读长文和报告，帮助读者据此判断",
+        "default_prompt": "使用 $agently-writing-and-editing 根据我的目的修订原稿或解读材料。"
       }
     }
   }
