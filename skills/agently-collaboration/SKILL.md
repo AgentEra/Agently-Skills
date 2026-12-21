@@ -84,6 +84,8 @@ for approval, clarify what needs a decision now, if anything. Use the
 product design guidance for a report or visual when available. Adapt the
 structure to the question.
 
+Follow the [session guidance](assets/session-guidance.md) for synthesis before detail. Summarize more than three distinct points up front. For design work, start with [product design](../agently-product-design/SKILL.md) when available. Use the [overview guidance](../agently-product-design/references/reading-overview.md) to present existing material or the resulting design. Respect the requested deliverable.
+
 ## State the point directly
 
 Lead titles, openings and explanations with the intended point, value, action
