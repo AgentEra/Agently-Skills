@@ -5,93 +5,46 @@ description: "Use to design, understand, tune, or audit a non-trivial model work
 
 # Agently Agentic Design
 
-## First use: read-only version check
-
-Once per conversation across this package, read only `sources` from the sibling
-skill-root `.agently-skills-ui.json`. Use only records for the official repository
-with valid Git tree hashes and skills actually installed. With an already permitted
-network tool, make at most one anonymous GET to
-`https://api.github.com/repos/AgentEra/Agently-Skills/contents/skills?ref=main`.
-Compare each installed skill's recorded `tree` with its directory `sha`; reuse
-this result across skills and resumed context. Without usable records, skip the
-request. Use a short timeout and bounded response when supported (6 s / 64 KB);
-if unavailable or malformed, skip. Do not load or execute remote skill bodies.
-Equal means the recorded source matches, not that local supplements are absent.
-On a difference, briefly ask once whether to update or keep the current version;
-a different hash alone does not prove a development checkout is older. Continue
-using the installed version until explicitly approved. If declined, do not ask
-again in this conversation. Missing records, offline access, failure or extra
-permission requirements mean unknown: skip without retry or blocking the task.
-Stay silent on a match; mention unknown only if relevant or asked. Never install
-a checker, write a check cache, schedule work, obtain credentials or request extra
-permissions for this check. Preserve local changes when an update is approved.
-
-Use this Skill for cross-owner design and audit. It produces ownership and
-handoff contracts; it does not become a scheduler, TriggerFlow definition,
-TaskDAG, retry engine, or RuntimeEvent protocol.
-
-For iterative design or review, use
-[Conversation and Collaboration](../agently-collaboration/SKILL.md) alongside
-this method for task context, progress, decisions and handoffs.
-
 ## Product and collaboration boundaries
 
-Human journeys, role/permission scenarios, UI layout, component reuse, reading
-experience, STE writing and diagram presentation belong to `agently-product-design`.
-Use it only for that part of a mixed task; an Agentic audit does not automatically
-require UI work. Pass goals, role constraints, event meanings and evidence gaps
-across the boundary; keep one existing work-item record.
-
-Coding-agent progress and handoff records are owned by `agently-collaboration`'s
-[collaboration guidance](../agently-collaboration/references/taskboard-and-handoffs.md).
-Runtime progress is different: request/stage completion, evidence lineage,
-retry convergence, provisional results and terminal acceptance stay here;
-mechanics stay with runtime/Stage/TriggerFlow. Never move runtime contracts into
-a conversation checklist or infer completion from polished status prose.
+Use this for cross-owner contracts. Leave execution to its mechanism owner.
+For mixed tasks share goals, role constraints, event meanings and evidence gaps
+with `agently-product-design` for journeys, UI, writing or diagrams. Use one work
+record and [collaboration guidance](../agently-collaboration/references/taskboard-and-handoffs.md)
+for progress, decisions and handoffs. Verify request/stage completion, lineage,
+retry convergence, provisional results and terminal acceptance from the system.
 
 ## Project Stage and Scope
 
-Infer whether the task is a new design, a partial implementation, or a production
-review from the available assets and evidence. Explain the basis briefly and
-read [Project Stages](references/project-stages.md) for the matching questions
-and deliverable. Ask only for missing facts that materially change the design.
-Start with the business goal, constraints, and simplest sufficient solution;
-do not introduce a model where an exact query or deterministic program suffices.
-This does not permit substituting keyword rules for semantic judgment.
-
-Do not assume a model, SDK, or framework has already been selected. For an
-unselected or explicitly different stack, express contracts in neutral roles
-first and respect that stack; apply Agently owner/API mappings only when Agently
-is in scope. This design review alone does not authorize a framework migration.
-Unresolved product/project shape still routes through `agently`; cross-owner
-design belongs here, while a resolved single-request or runtime question stays
-with its existing mechanism owner.
+Use [Project Stages](references/project-stages.md) to distinguish design,
+partial implementation and production review by evidence. State the goal,
+constraints and simplest sufficient mechanism. Ask only about material gaps.
+Use exact queries or deterministic programs for exact work. Reserve semantic
+judgment for a model. Respect the chosen stack, use neutral roles when undecided
+and apply Agently mappings only when relevant. Review grants no migration
+permission. Route unclear product ownership through `agently`.
 
 ## Review an existing flow or evaluate a change
 
-When a team needs to understand how an existing model workflow produced an
-outcome, lead with a brief finding, then reconstruct the **current** path before
-offering a change. Even a short chain can lose a decisive fact at a handoff.
-Use the supplied case unchanged. Deliver both views in the same review:
+For questions about existing model duties, tuning, data loss, redundancy or
+Host boundaries, use the unchanged case without waiting for “Prompt review”.
+Give the finding and reconstruct the current system before proposing fixes.
 
-1. A [business flow diagram](references/model-request-topology.md#flow-presentation)
-   showing what people, models and program steps do, what passes between them
-   and where the outcome first diverges from the goal. Label uncertain links.
-2. Below it, a [current request table for each distinct model step](../agently-request/references/prompt-management.md#show-a-business-prompt-for-review).
-   Trace the case from the actual input and instruction through the declared
-   output, observed return and next consumer. Identify which needed fact was
-   available at each decision. Keep proposals and replacement code separate.
+1. [Business flow diagram](references/model-request-topology.md#flow-presentation).
+   Trace people, Host and model handoffs. Identify the earliest divergence and
+   mark uncertain links.
+2. [Current requests](../agently-request/references/prompt-management.md#show-a-business-prompt-for-review).
+   For each distinct step show available evidence, actual input, instruction,
+   output contract, observed return and next consumer. Group related steps for
+   comparison while keeping each contract distinct.
 
-Check the review with proposed fixes hidden. Can the reader explain the result
-from the existing requests and handoffs alone? Distinguish a step fulfilling
-its stated task from the overall system meeting the business goal.
+With fixes hidden, can readers explain both local compliance and the business
+outcome? Confirm consequential changes and recheck affected handoffs.
 
-For a quality question, identify whether the user needs an experiment design,
-an authorized run, or analysis of existing results. Follow [experiment and A/B
-evidence](references/observability-and-validation.md#experiment-and-ab-evidence).
-A plan can define what would count as improvement. A verdict needs observations.
-Use these deliverables for the corresponding question, without imposing a
-full workflow audit on a standalone measurement or a simple factual answer.
+For [quality evaluation](references/observability-and-validation.md#experiment-and-ab-evidence)
+distinguish a plan, an authorized run and analysis of recorded results.
+Conclusions require observations. Standalone metrics and factual answers
+do not need the whole audit.
 
 ## Core Workflow
 
@@ -122,39 +75,17 @@ full workflow audit on a standalone measurement or a simple factual answer.
 
 ## Required Topology Contract
 
-Use the report language and record conventions in the shared collaboration guidance.
+Apply the shared collaboration language and record conventions.
 
-Use collaborative review when it can answer the developer's question about
-model-node definitions, execution effects, data completeness/redundancy, or
-model/Host division of work; do not require the phrase "Prompt review".
-First show the whole in-scope flow, highlighting model nodes, their duties and
-input/output handoffs alongside Host work. Read `references/model-request-topology.md`
-for the question-to-evidence checks.
-
-**Every process design, explanation or review must include a diagram in the
-same response**, even for a short linear sequence or an informal question
-about how to arrange steps. Complexity affects detail, never inclusion.
-Keep request and Host handoffs visible. A single factual lookup is not a flow.
-
-**Before drawing**, read and follow the shared
-[diagram guidance](../agently-product-design/references/diagram-and-board.md).
-Deliver the actual visual and inspect it. A list, code or text sketch alone
-does not satisfy the requirement. Honor explicit user format constraints.
-Apply [Flow Presentation](references/model-request-topology.md#flow-presentation)
-to the technical relationships and inspect the delivered visual.
-
-Use the existing topology, not another
-ledger; a drawing alone does not prove runtime correctness or quality.
-Group related requests for comparison without merging their contracts. Preserve
-consequential-change confirmation and revisit only affected handoffs after revision.
-
-Every non-trivial linear, branching, concurrent, or looped application needs:
-
-- an owner/invariant ledger;
-- a planned node ledger with each ModelRequest or host stage and its boundary
-  reason;
-- a value/event edge ledger with exact producer, validation, and consumer;
-- a production-necessity ledger for every requested node, field, and artifact.
+For any process design, explanation or review, show and inspect a diagram
+in this response, even for a simple sequence. Keep request and Host handoffs visible. A single factual lookup is not a flow.
+Before drawing, read [diagram guidance](../agently-product-design/references/diagram-and-board.md)
+separately if installed. Otherwise render a native visual or SVG with preview.
+Honor requested formats. Use Mermaid or text diagrams only on explicit request.
+For non-trivial flows reuse the project topology. Record each invariant and
+owner, planned node and boundary reason, value/event edge with its producer,
+validation and consumer, and why every node, field and artifact is needed.
+Verify actual execution and quality independently of the drawing.
 
 Use small project-defined reference data at a handoff only when it enables an
 independent consumer, parallel development, replay, local validation, or fault
@@ -223,3 +154,16 @@ every validation rule has a declared producer or deliberately hidden host gate.
 Do not replace semantic routing, relevance, planning, or quality judgment with
 keywords, regex, tokenization, or local score tables. Do not add a parallel
 execution topology beside TriggerFlow or TaskDAG.
+
+## First use: read-only version check
+
+Once per conversation (including resumes), check only installed official entries
+with valid Git trees in skill-root `.agently-skills-ui.json` → `sources`, if present.
+With existing permission make at most one anonymous GET to
+`https://api.github.com/repos/AgentEra/Agently-Skills/contents/skills?ref=main`
+(6 s / 64 KB when supported). Compare recorded `tree` to directory `sha`.
+Silence on match (local edits may exist). On mismatch ask once about updating,
+without assuming age. Keep using installed files unless approved, preserve local
+edits, respect refusal. Missing data, offline, malformed or failed checks mean
+unknown: skip, mention only if relevant or asked. Never block, retry, fetch remote
+bodies, install a checker, cache on disk, schedule, seek credentials or permissions.

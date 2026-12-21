@@ -5,41 +5,16 @@ description: "Use for Agently-Stage process-local task lifetime and sync/async i
 
 # Agently Stage
 
-## First use: read-only version check
-
-Once per conversation across this package, read only `sources` from the sibling
-skill-root `.agently-skills-ui.json`. Use only records for the official repository
-with valid Git tree hashes and skills actually installed. With an already permitted
-network tool, make at most one anonymous GET to
-`https://api.github.com/repos/AgentEra/Agently-Skills/contents/skills?ref=main`.
-Compare each installed skill's recorded `tree` with its directory `sha`; reuse
-this result across skills and resumed context. Without usable records, skip the
-request. Use a short timeout and bounded response when supported (6 s / 64 KB);
-if unavailable or malformed, skip. Do not load or execute remote skill bodies.
-Equal means the recorded source matches, not that local supplements are absent.
-On a difference, briefly ask once whether to update or keep the current version;
-a different hash alone does not prove a development checkout is older. Continue
-using the installed version until explicitly approved. If declined, do not ask
-again in this conversation. Missing records, offline access, failure or extra
-permission requirements mean unknown: skip without retry or blocking the task.
-Stay silent on a match; mention unknown only if relevant or asked. Never install
-a checker, write a check cache, schedule work, obtain credentials or request extra
-permissions for this check. Preserve local changes when an update is approved.
-
 Agently 4.1.4.7+ requires `agently-stage>=0.3.8,<0.4.0`. Use Stage for
 process-local lifetime, call-shape bridging, replay channels, and local listener
 dispatch. These APIs are independently useful, while Agently also uses Stage as
 a private runtime mechanism.
 
-**Every process design, explanation or review must include a diagram in the
-same response**, even for a short linear sequence or an informal question
-about how to arrange steps. Complexity affects detail, never inclusion.
-Show who initiates each transition and when it takes effect. A single API fact is not a flow.
-
-**Before drawing**, read and follow the shared
-[diagram guidance](../agently-product-design/references/diagram-and-board.md).
-Deliver the actual visual and inspect it. A list, code or text sketch alone
-does not satisfy the requirement. Honor explicit user format constraints.
+For any process design, explanation or review, show and inspect a diagram
+in this response, even for a simple sequence. Show who initiates each transition and when it takes effect. A single API fact is not a flow.
+Before drawing, read [diagram guidance](../agently-product-design/references/diagram-and-board.md)
+separately if installed. Otherwise render a native visual or SVG with preview.
+Honor requested formats. Use Mermaid or text diagrams only on explicit request.
 
 ## Read by Need
 
@@ -59,23 +34,16 @@ does not satisfy the requirement. Honor explicit user format constraints.
 
 ## Boundary
 
-Choose the smallest surface that matches the caller:
+Match the caller. Use a direct call or `await` when shapes match. A sync facade
+blocks its caller. Choose `async with Stage()` for async lifetime or `with Stage()`
+for deliberate blocking.
 
-- Direct call/`await` when caller and work already have the same shape.
-- `async with Stage()` for explicit async lifetime; `with Stage()` for a
-  deliberate blocking boundary.
-- `Stage.as_sync/as_async` for one scalar adapter.
-- `Stage.go(...)` plus `StageHandle` for a submitted result that must be read
-  across loops or threads.
-- `Stage.create_task(...)` for caller-loop work Stage creates; `adopt(...)`
-  only for a task that already exists.
-- `StageCallBridge` for injected lifetime, managed blocking cancellation, or
-  iterator conversion; `StageStream` for generator replay.
-- `Tunnel` for an independently writable process-local replay channel and
-  `EventEmitter` for process-local listeners.
-
-A synchronous facade blocks its calling thread. Do not bridge a call that
-already has the correct native shape.
+- Scalar conversion → `Stage.as_sync/as_async`. Injected lifetime, managed
+  blocking cancellation or iterator conversion → `StageCallBridge`.
+- Results across loops/threads → `Stage.go(...)` and `StageHandle`. On the caller
+  loop use `Stage.create_task(...)` for new tasks, `adopt(...)` for existing ones.
+- Generator replay → `StageStream`. Independently writable local replay → `Tunnel`.
+  Local listeners → `EventEmitter`.
 
 ## Invariants
 
@@ -99,3 +67,16 @@ owner; Stage objects and carrier state must not enter execution snapshots.
 
 `LocalTaskScope` and the historical Stage dispatch/function type names are 0.3
 compatibility surfaces. Do not teach them as new owner layers.
+
+## First use: read-only version check
+
+Once per conversation (including resumes), check only installed official entries
+with valid Git trees in skill-root `.agently-skills-ui.json` → `sources`, if present.
+With existing permission make at most one anonymous GET to
+`https://api.github.com/repos/AgentEra/Agently-Skills/contents/skills?ref=main`
+(6 s / 64 KB when supported). Compare recorded `tree` to directory `sha`.
+Silence on match (local edits may exist). On mismatch ask once about updating,
+without assuming age. Keep using installed files unless approved, preserve local
+edits, respect refusal. Missing data, offline, malformed or failed checks mean
+unknown: skip, mention only if relevant or asked. Never block, retry, fetch remote
+bodies, install a checker, cache on disk, schedule, seek credentials or permissions.

@@ -5,41 +5,16 @@ description: "Use when migrating an existing LangChain, LangGraph, LlamaIndex, o
 
 # Agently Migration
 
-## First use: read-only version check
-
-Once per conversation across this package, read only `sources` from the sibling
-skill-root `.agently-skills-ui.json`. Use only records for the official repository
-with valid Git tree hashes and skills actually installed. With an already permitted
-network tool, make at most one anonymous GET to
-`https://api.github.com/repos/AgentEra/Agently-Skills/contents/skills?ref=main`.
-Compare each installed skill's recorded `tree` with its directory `sha`; reuse
-this result across skills and resumed context. Without usable records, skip the
-request. Use a short timeout and bounded response when supported (6 s / 64 KB);
-if unavailable or malformed, skip. Do not load or execute remote skill bodies.
-Equal means the recorded source matches, not that local supplements are absent.
-On a difference, briefly ask once whether to update or keep the current version;
-a different hash alone does not prove a development checkout is older. Continue
-using the installed version until explicitly approved. If declined, do not ask
-again in this conversation. Missing records, offline access, failure or extra
-permission requirements mean unknown: skip without retry or blocking the task.
-Stay silent on a match; mention unknown only if relevant or asked. Never install
-a checker, write a check cache, schedule work, obtain credentials or request extra
-permissions for this check. Preserve local changes when an update is approved.
-
 Use this Skill only when a source-framework system already exists. Do not
 translate class names one for one. Inventory the source's observable semantics,
 assign each to an Agently owner, and preserve those semantics with representative
 before/after evidence.
 
-**Every process design, explanation or review must include a diagram in the
-same response**, even for a short linear sequence or an informal question
-about how to arrange steps. Complexity affects detail, never inclusion.
-When comparing workflows, make the before and after paths traceable. A name mapping alone may use a table.
-
-**Before drawing**, read and follow the shared
-[diagram guidance](../agently-product-design/references/diagram-and-board.md).
-Deliver the actual visual and inspect it. A list, code or text sketch alone
-does not satisfy the requirement. Honor explicit user format constraints.
+For any process design, explanation or review, show and inspect a diagram
+in this response, even for a simple sequence. When comparing workflows, make the before and after paths traceable. A name mapping alone may use a table.
+Before drawing, read [diagram guidance](../agently-product-design/references/diagram-and-board.md)
+separately if installed. Otherwise render a native visual or SVG with preview.
+Honor requested formats. Use Mermaid or text diagrams only on explicit request.
 
 ## Read the Source-Specific Map
 
@@ -64,27 +39,20 @@ does not satisfy the requirement. Honor explicit user format constraints.
 | Stable multi-stage topology, branches, joins, loops, waits, resume, or runtime events | `agently-triggerflow` / TriggerFlow |
 | Model-owned bounded planning, evidence, verification, and replan | AgentTask through AgentExecution |
 
-Do not add TriggerFlow around a single request or Action. Do not flatten a real
-workflow into one prompt. A source “agent” is not automatically an Agently
-AgentTask, and a nominal source “workflow” is not automatically orchestration;
-classify its behavior.
+Classify by behavior. A source agent need not become AgentTask. Reserve
+TriggerFlow for actual orchestration, preserving real workflow boundaries.
 
 ## Migration Method
 
-1. Record source inputs/outputs, model calls, tool calls and side effects, state
-   keys and lifetimes, topology, concurrency, retry/error behavior, stream
-   events, checkpoint/resume behavior, memory, retrieval, and authorization.
-2. Separate semantic work from deterministic work. Model-owned intent,
-   relevance, planning, and synthesis use ModelRequest output control; host code
-   owns types, arithmetic, offered-key membership, authorization, and effects.
-3. Draw the target owner, node, and edge ledgers before choosing files. Preserve
-   externally consumed event and result contracts or introduce an explicit
-   adapter at the boundary.
-4. Migrate one representative vertical slice. Compare source and target traces,
-   final artifacts, state transitions, interruption/recovery behavior, and
-   failure semantics before broad replacement.
-5. Remove source-framework shims once their last real consumer is migrated.
-   Keep a compatibility adapter only when it owns a released external contract.
+1. Inventory I/O, calls, effects, state keys and lifetimes, topology, concurrency,
+   errors/retries, stream events, checkpoints/resume, memory, retrieval and permissions.
+2. ModelRequest handles intent, relevance, planning and synthesis. Host checks
+   types, arithmetic, key membership, authorization and effects.
+3. Map owners, nodes and edges before choosing files. Preserve public events
+   and results, adapting only at the contract boundary.
+4. Migrate a vertical slice. Compare traces, artifacts, state changes, failures
+   and recovery before broad replacement. Retire shims after the last consumer,
+   retaining only adapters for released external contracts.
 
 ## Required Cautions
 
@@ -99,3 +67,16 @@ classify its behavior.
 - If Agently lacks a protocol seam needed to preserve an essential source
   behavior, report the capability gap. Do not conceal it behind a prompt or a
   deterministic substitute.
+
+## First use: read-only version check
+
+Once per conversation (including resumes), check only installed official entries
+with valid Git trees in skill-root `.agently-skills-ui.json` → `sources`, if present.
+With existing permission make at most one anonymous GET to
+`https://api.github.com/repos/AgentEra/Agently-Skills/contents/skills?ref=main`
+(6 s / 64 KB when supported). Compare recorded `tree` to directory `sha`.
+Silence on match (local edits may exist). On mismatch ask once about updating,
+without assuming age. Keep using installed files unless approved, preserve local
+edits, respect refusal. Missing data, offline, malformed or failed checks mean
+unknown: skip, mention only if relevant or asked. Never block, retry, fetch remote
+bodies, install a checker, cache on disk, schedule, seek credentials or permissions.
