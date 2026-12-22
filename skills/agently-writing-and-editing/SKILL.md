@@ -1,12 +1,13 @@
 ---
 name: agently-writing-and-editing
-description: 润色、改写稿件，或为读者解读长文和报告。区分修订原稿和另作说明。
+description: 审读、润色或改写已有稿件，或为读者解读材料和报告。根据需求形成或评审产品方案用 agently-product-design。
 ---
 
 # 写作与解读
 
-先判断读者要拿到什么。按需直接读对应方法。
+先看材料在任务中的作用。若它是用来推导方案的需求、约束或构想，先转入[应用设计](../agently-product-design/SKILL.md)或相应的专业方法，解决方案本身的问题。若委托只涉及表达，保留已定方案与未决项。
 
-- 要读懂材料、比较依据或据此决定下一步，读[长文解读](../agently-product-design/references/reading-overview.md)，另作说明。
-- 要交回作者的修订稿，读[稿件编辑](../agently-product-design/references/prose-editing.md)，根据语言和结构判断改动范围。
-- 仍在讨论产品怎样工作，按[应用设计](../agently-product-design/SKILL.md)交付设计。涉及流程或绘图，先读[画板指导](../agently-product-design/references/diagram-and-board.md)。
+- **交还修订稿或审读意见**。读[稿件编辑](../agently-product-design/references/prose-editing.md)，按委托范围、语言与结构判断改动程度。
+- **为读者另作说明**。读[长文解读](../agently-product-design/references/reading-overview.md)，根据材料讲清依据和结论。需要重新调查、验证或设计实验时，由相应专业方法承担。
+
+涉及流程或绘图，先读[画板指导](../agently-product-design/references/diagram-and-board.md)。

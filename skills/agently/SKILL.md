@@ -5,15 +5,21 @@ description: Route ambiguous product, document, or Agentic work to the right des
 
 # Agently
 
-## 先确定交付物，再进入专业方法
+## Choose the owner before choosing the format
 
-沿用用户指定的格式和范围。短追问接续前面正在做的事。按用户要判断的问题执行，混合任务共享目标、角色、证据和未决条件，尊重已选技术栈。
+Read the whole request, including earlier turns. Identify what the user is asking you to **design, change, or understand**. A short follow-up inherits the ongoing task unless the user changes it.
 
-**应用设计** → [应用设计方法](../agently-product-design/SKILL.md)。还在确定功能或操作的需求、讨论与整理都属于设计。先把方案画出来，再据图说明。讨论阶段用草图，深度以支持当前判断为准。
+- **Product or system design → read [agently-product-design](../agently-product-design/SKILL.md) first.** Use it to turn requirements into a proposed solution, explain a design direction, or review how something should work. This includes early ideas, responsibilities and interactions. Notes describing a desired product are design input. Organizing them into a proposal is design work, even when delivered as text.
+- **Editing → [agently-writing-and-editing](../agently-writing-and-editing/SKILL.md)** when the user wants the wording, structure or readability of an existing text improved. A request to edit the language of a design document stays here. Do not infer an editing request from the presence of prose or a general request to organize material.
+- **Reading help → [agently-writing-and-editing](../agently-writing-and-editing/SKILL.md)** when the user needs an explanation or comparison of existing material. Investigating how a system actually works or deciding how it should work belongs to the relevant specialist.
+
+For mixed work, establish the substantive answer before editing its presentation. Respect the requested scope, format and stack. Ask only if the remaining ambiguity would materially change the work. If the writing entry is missing, use [editing](../agently-product-design/references/prose-editing.md) or [reading](../agently-product-design/references/reading-overview.md) directly.
+
+## 交付设计与图稿
+
+先把方案画出来，再据图说明。讨论阶段用草图，深度以支持当前判断为准。
 - 界面交互交付一张能对照操作前后界面的图。读者应能在图上找到触发控件，判断哪里改变、什么保留。
 - 架构设计用图说明职责边界和依赖。单纯概念问答按需配图。
-
-**文稿与解读** → [写作与解读](../agently-writing-and-editing/SKILL.md)。修订作者稿件用[编辑方法](../agently-product-design/references/prose-editing.md)。帮助读者理解材料、作出判断用[长文解读](../agently-product-design/references/reading-overview.md)。未安装入口时直接使用可用的方法。
 
 **凡是设计、讲解或审核流程，都交付流程图**，简单流程也一样。选择技术指导和画图可以同时进行。
 
@@ -23,16 +29,17 @@ description: Route ambiguous product, document, or Agentic work to the right des
 
 - For slow APIs or background services, even code-only requests, use
   [performance guidance](../agently-product-design/references/performance-guidance.md).
-- Model/Host divisions, multi-request flows, evidence, identity, lifecycle, pressure
-  or loss of information → `agently-agentic-design`. If the materials specify model
-  calls or concurrent result collection, analyze there before presenting the design.
+- Use `agently-agentic-design` to decide or audit model/Host responsibilities,
+  information passing between requests, or how to evaluate a model system.
+  Trace dependencies and concurrent result collection before presenting that design.
+  When the responsibility is already clear, go directly to the mechanism below.
   For audits and tuning, restore actual flow and handoffs, then pair with
   `agently-request` for separate Prompt tables by dependency and readability.
   No explicit review wording needed. Skip this for unrelated mechanical changes.
 - One request family, provider, prompt, schema, LongContent, auto_continue, TTS/STT,
   result reuse, memory, embeddings or retrieval → `agently-request`.
 - AgentExecution plugins, policies, Actions, Shell, MCP, resources, files, storage,
-  service exposure, RuntimeEvent or diagnostics → `agently-runtime`.
+  service exposure, inspecting logs or RuntimeEvents → `agently-runtime`.
 - Process-local lifetime, sync/async bridge, settlement, handles, replay channels or
   listeners → `agently-stage`. Application-controlled steps, concurrency, approval,
   retries, wait/resume or restart → `agently-triggerflow`.

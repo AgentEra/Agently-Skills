@@ -1408,6 +1408,48 @@
           "agently-product-design"
         ]
       ]
+    },
+    {
+      "id": "feature-brief-design-zh",
+      "scenario_id": "document-purpose",
+      "locale": "zh",
+      "intent_style": "organize-requirements",
+      "query": "会议纪要按议题展示，每个议题下列出结论和待办。这些是初步想法。整理一下，让我们讨论怎么从列表找到待办，点进去能看到什么。",
+      "installed_skills": [
+        "agently",
+        "agently-product-design",
+        "agently-writing-and-editing"
+      ],
+      "expected_route_paths": [
+        [
+          "agently-product-design"
+        ],
+        [
+          "agently",
+          "agently-product-design"
+        ]
+      ]
+    },
+    {
+      "id": "feature-brief-edit-zh",
+      "scenario_id": "document-purpose",
+      "locale": "zh",
+      "intent_style": "revise-existing-text",
+      "query": "会议纪要按议题展示，每个议题下列出结论和待办。这是给同事的功能说明。整理一下，让这段话读起来顺一点。",
+      "installed_skills": [
+        "agently",
+        "agently-product-design",
+        "agently-writing-and-editing"
+      ],
+      "expected_route_paths": [
+        [
+          "agently-writing-and-editing"
+        ],
+        [
+          "agently",
+          "agently-writing-and-editing"
+        ]
+      ]
     }
   ]
 }
