@@ -9,6 +9,8 @@ description: Route ambiguous product, document, or Agentic work to the right des
 
 Read the whole request, including earlier turns. Identify what the user is asking you to **design, change, or understand**. A short follow-up inherits the ongoing task unless the user changes it.
 
+有现成成果时，先判断用户要沿用、转交、修改它，还是要据此另做一份成果。已定内容的整理和转写走[写作与解读](../agently-writing-and-editing/SKILL.md)。只有仍需作设计判断的部分才走设计。
+
 - **Product or system design → read [agently-product-design](../agently-product-design/SKILL.md) first.** Use it to turn requirements into a proposed solution, explain a design direction, or review how something should work. This includes early ideas, responsibilities and interactions. Notes describing a desired product are design input. Organizing them into a proposal is design work, even when delivered as text.
 - **Editing → [agently-writing-and-editing](../agently-writing-and-editing/SKILL.md)** when the user wants the wording, structure or readability of an existing text improved. A request to edit the language of a design document stays here. Do not infer an editing request from the presence of prose or a general request to organize material.
 - **Reading help → [agently-writing-and-editing](../agently-writing-and-editing/SKILL.md)** when the user needs an explanation or comparison of existing material. Investigating how a system actually works or deciding how it should work belongs to the relevant specialist.
