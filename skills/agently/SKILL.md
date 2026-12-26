@@ -9,7 +9,7 @@ description: Route ambiguous product, document, or Agentic work to the right des
 
 Read the whole request, including earlier turns. Identify what the user is asking you to **design, change, or understand**. A short follow-up inherits the ongoing task unless the user changes it.
 
-有现成成果时，先判断用户要沿用、转交、修改它，还是要据此另做一份成果。已定内容的整理和转写走[写作与解读](../agently-writing-and-editing/SKILL.md)。只有仍需作设计判断的部分才走设计。
+有旧稿时，结合前文判断这次改的是产品行为还是文字。修订涉及新增能力、改变职责或运行规则，先走[应用设计](../agently-product-design/SKILL.md)。重大功能更新先核现行架构和影响，再定具体做法。仅转写已定内容、改善表达或另作导读，走[写作与解读](../agently-writing-and-editing/SKILL.md)。
 
 - **Product or system design → read [agently-product-design](../agently-product-design/SKILL.md) first.** Use it to turn requirements into a proposed solution, explain a design direction, or review how something should work. This includes early ideas, responsibilities and interactions. Notes describing a desired product are design input. Organizing them into a proposal is design work, even when delivered as text.
 - **Editing → [agently-writing-and-editing](../agently-writing-and-editing/SKILL.md)** when the user wants the wording, structure or readability of an existing text improved. A request to edit the language of a design document stays here. Do not infer an editing request from the presence of prose or a general request to organize material.
@@ -21,7 +21,7 @@ For mixed work, establish the substantive answer before editing its presentation
 
 先把方案画出来，再据图说明。讨论阶段用草图，深度以支持当前判断为准。
 - 界面交互交付一张能对照操作前后界面的图。读者应能在图上找到触发控件，判断哪里改变、什么保留。
-- 架构设计用图说明职责边界和依赖。单纯概念问答按需配图。
+- 重大功能更新（含旧方案实质修订）先画架构图，展示如何接入现有产品，再展开流程。用户需要操作时，从进入新功能前的界面画起。单纯概念问答按需配图。
 
 **凡是设计、讲解或审核流程，都交付流程图**，简单流程也一样。选择技术指导和画图可以同时进行。
 
