@@ -5,6 +5,17 @@ description: Route ambiguous product, document, or Agentic work to the right des
 
 # Agently
 
+## 快速索引
+
+结合前文判断本轮要解决什么。单独读取所需入口，遇截断补读对应段落。短追问继承原任务。各安装组合所含入口不同，缺少可选技能时按当前要求和宿主能力继续。专业分工不清时再看[职责边界](#route-by-owner)。
+
+- 设计产品、交互或系统 → [应用设计](../agently-product-design/SKILL.md)。讨论操作前后用 Wireflow，重大变更先查现行架构并画出影响。所有流程都[配图](#交付设计与图稿)。
+- 只改文稿或帮助理解 → [写作与解读](../agently-writing-and-editing/SKILL.md)。涉及调整业务机制先做设计。
+- 模型与程序怎么分工、流程审核与质量实验 → [Agentic 设计](../agently-agentic-design/SKILL.md)。
+- 已定实现 → [单次请求](../agently-request/SKILL.md)、[工作流](../agently-triggerflow/SKILL.md)、[工具与服务](../agently-runtime/SKILL.md)、[进程内生命周期](../agently-stage/SKILL.md)或[框架迁移](../agently-migration/SKILL.md)。
+- 画图或审图 → 单独读[画板指导](../agently-product-design/references/diagram-and-board.md)，渲染并检查后展示。仅在明确指定时使用字符图或 Mermaid。
+- 项目结构、上下文、提交任务图或验证 → [专题](#read-by-need)。进展、交接与方案比较 → [会话协作](../agently-collaboration/SKILL.md)。
+
 ## Choose the owner before choosing the format
 
 Read the whole request, including earlier turns. Identify what the user is asking you to **design, change, or understand**. A short follow-up inherits the ongoing task unless the user changes it.
@@ -31,7 +42,7 @@ For mixed work, establish the substantive answer before editing its presentation
 
 **凡是设计、讲解或审核流程，都交付流程图**，简单流程也一样。选择技术指导和画图可以同时进行。
 
-绘图时先单独读[画板指导](../agently-product-design/references/diagram-and-board.md)。在工作区生成 SVG，渲染并打开检查，把确认过的图嵌入本次回复。也可以用宿主原生图形。只有用户明确指定才用 Mermaid 或字符图。
+已安装应用设计时，绘图前先单独读[画板指导](../agently-product-design/references/diagram-and-board.md)。默认在工作区生成 SVG，渲染并打开检查，把确认过的图嵌入本次回复。也可以用宿主原生图形。只有用户明确指定才用 Mermaid 或字符图。
 
 ## Route by Owner
 
@@ -69,86 +80,20 @@ without hiding them behind a pass-through facade or case-specific glue.
 
 ## Read by Need
 
+- When implementing or reviewing an application across owners, check the
+  [owner, request and validation contracts](references/application-boundaries.md)
+  before choosing APIs and claiming results. Test execution and semantic quality separately.
+
 - Conditional project shapes and the full-stack reference asset:
-  `references/project-framework.md`.
+  [project-framework](references/project-framework.md).
 - TaskContext, ContextReader, TaskWorkspace, RecordStore, SkillLibrary, and the
-  SkillsExecutor compatibility facade: `references/context-and-skills.md`.
+  SkillsExecutor compatibility facade: [context-and-skills](references/context-and-skills.md).
 - Submitted TaskDAG data and the DynamicTask convenience facade:
-  `references/task-dag.md`.
+  [task-dag](references/task-dag.md).
 - Simulation-first and real-model validation:
-  `references/model-quality-validation.md`.
+  [model-quality-validation](references/model-quality-validation.md).
 - Cross-layer topology audit methods live in `agently-agentic-design`, especially its
-  `../agently-agentic-design/references/execution-topology-validation.md`.
-
-## Core Ownership Rules
-
-- `ModelRequest` owns one model interaction and its prompt/output contract.
-- `AgentExecution` owns one Agent run and its selected producer, controls,
-  result and streams. In 4.1.4.8, `request`, `plan`, `long_content` and
-  `long_task` are plugins; read the runtime Skill's
-  [execution contract](../agently-runtime/references/agent-execution.md).
-- `agent.create_task(...)` returns a long-task AgentExecution draft. Its
-  producer owns planning, evidence and replan; released AgentTask imports
-  remain compatible.
-- `AudioModelRequest` owns independent TTS/STT drivers. Agent audio calls and
-  audio-dependent Execution plugins require an explicit audio binding.
-- `ActionRuntime` owns model-callable operations; `ExecutionResource` owns live
-  dependency lifetime.
-- `TriggerFlow` owns application-visible orchestration and runtime signals.
-- `TaskContext` owns task information and creates consumer-bound readers;
-  `TaskWorkspace` owns files; `RecordStore` owns durable records and recovery;
-  `SkillLibrary` owns immutable installed Skill revisions.
-- `Agently.skills_executor` is management/context compatibility only. Do not
-  recreate the removed generic Workspace, ContextBuilder, SkillsManager,
-  Skills route/strategy, `skill_activation`, or `workspace_operation` owners.
-
-## ModelRequest Boundary
-
-For output that must satisfy a downstream interface:
-
-- runtime facts go in `.input(...)`;
-- authoritative schemas, signatures, and source facts go in `.info(...)`;
-- transformation and call rules go in `.instruct(...)`;
-- the exact consumed shape goes in `.output(...)`.
-
-Declare the type, semantics, requiredness, enum/format/range, nullability, and
-cross-field constraints for every consumed field. Let a structured
-ModelRequest own prose-derived intent, routing, planning, relevance, or quality
-judgment; let host code validate bounded enums/keys and perform effects.
-
-Do not request hidden chain-of-thought. A bounded process field is justified
-only when it has a named role, bounds, consumer, retention rule, and failure
-behavior.
-
-## Project and Validation Gate
-
-Start one-request applications with composition, settings, the prompt contract,
-and tests. Add workflows, services, Actions, local Skills, utilities, or
-resources only for a current owner and consumer. A logical node is not
-automatically a file or class.
-
-Deterministic tests prove schemas, identities, lifecycle, accounting, file or
-record effects, and safety. Semantic quality needs declared criteria and a
-structured coding-agent, model, or human review. Classify criticality (hard
-gate or soft target) separately from evaluation method (deterministic or
-semantic).
-
-For real-model claims, define criteria first, label simulations honestly, use
-the smallest authorized representative run, and record raw facts separately
-from judgment. Real traces override simulated expectations.
-
-## Anti-Patterns
-
-- Custom parsers, retry managers, state stores, or schedulers before checking
-  the native owner.
-- Keyword, substring, regex, tokenization, or hand-written score tables as the
-  semantic owner.
-- Unconsumed output fields, request stages, wrappers, or project directories.
-- All-serial complex flows without dependency analysis.
-- Full source, identity-heavy records, or raw metadata copied into every
-  prompt.
-- Canned answers, hidden expected-answer fixtures, or test-only production
-  branches presented as framework capability evidence.
+  [execution-topology-validation](../agently-agentic-design/references/execution-topology-validation.md).
 
 ## First use: read-only version check
 

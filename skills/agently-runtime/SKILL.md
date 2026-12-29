@@ -5,19 +5,12 @@ description: "Use for Agently runtime extensions: AgentExecution plugins and fin
 
 # Agently Runtime
 
-Use this Skill after the request or workflow owner is known. Use
-`agently-triggerflow` when branching, concurrency, pause/resume, retry, or
-multi-stage progression must remain visible in the execution graph. Use
-`agently-stage` only for process-local lifetime and sync/async bridging.
+## Quick index
 
-For any process design, explanation or review, show and inspect a diagram
-in this response, even for a simple sequence. Make ownership and handoffs visible. A single configuration value is not a flow.
-Before drawing, read [diagram guidance](../agently-product-design/references/diagram-and-board.md)
-separately if installed. Otherwise render a native visual or SVG with preview.
-Honor requested formats. Use Mermaid or text diagrams only on explicit request.
-
-## Read by Need
-
+- Choosing between runtime components → [owner boundaries](#owner-boundaries).
+- Designing, explaining or reviewing a process → read [diagram guidance](../agently-product-design/references/diagram-and-board.md) separately if installed.
+  Even for a simple sequence, render, inspect and show an SVG or native diagram in this response.
+  Honor the requested format. Use Mermaid or text diagrams only on explicit request. Make ownership and handoffs visible. A single configuration value is not a flow.
 - Execution selection, nested producers, run/rework/control, final validate,
   artifact/review, or declared Agent capabilities:
   [agent-execution.md](references/agent-execution.md).
@@ -35,6 +28,13 @@ Honor requested formats. Use Mermaid or text diagrams only on explicit request.
   [Evidence review](references/evidence-review.md).
 - TaskContext, ContextReader, SkillLibrary, and real-world Skill packages:
   [context-and-skills.md](../agently/references/context-and-skills.md).
+
+## Scope
+
+Use this Skill after the request or workflow owner is known. Use
+`agently-triggerflow` when branching, concurrency, pause/resume, retry, or
+multi-stage progression must remain visible in the execution graph. Use
+`agently-stage` only for process-local lifetime and sync/async bridging.
 
 ## Owner Boundaries
 

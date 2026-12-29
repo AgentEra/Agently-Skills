@@ -1,5 +1,7 @@
 # ModelRequest Topology Design and Audit
 
+[Flow review](#collaborative-flow-and-handoff-review) · [Snapshot boundary](#request-time-snapshot-and-new-information-boundary) · [Prompt](#prompt-slot-review) · [Streaming](#instant-maturity-and-invalidation) · [Failure analysis](#audit-ledger-and-first-divergence)
+
 Model-request topology is an analysis view of logical ModelRequest nodes and
 their information edges. Each node has a prompt-slot/output-schema contract;
 each field maps to point-to-point, fan-out, join, UI-stream, or terminal

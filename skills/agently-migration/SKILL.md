@@ -5,19 +5,12 @@ description: "Use when migrating an existing LangChain, LangGraph, LlamaIndex, o
 
 # Agently Migration
 
-Use this Skill only when a source-framework system already exists. Do not
-translate class names one for one. Inventory the source's observable semantics,
-assign each to an Agently owner, and preserve those semantics with representative
-before/after evidence.
+## Quick index by source framework
 
-For any process design, explanation or review, show and inspect a diagram
-in this response, even for a simple sequence. When comparing workflows, make the before and after paths traceable. A name mapping alone may use a table.
-Before drawing, read [diagram guidance](../agently-product-design/references/diagram-and-board.md)
-separately if installed. Otherwise render a native visual or SVG with preview.
-Honor requested formats. Use Mermaid or text diagrams only on explicit request.
-
-## Read the Source-Specific Map
-
+- Before mapping APIs → [identify the behavior to preserve](#scope) and [its owner](#agently-owner-map).
+- Designing, explaining or reviewing a process → read [diagram guidance](../agently-product-design/references/diagram-and-board.md) separately if installed.
+  Even for a simple sequence, render, inspect and show an SVG or native diagram in this response.
+  Honor the requested format. Use Mermaid or text diagrams only on explicit request. When comparing workflows, make the before and after paths traceable. A name mapping alone may use a table.
 - LangChain agents, models, prompts, structured output, tools, retrieval, or
   short-term memory: [langchain-to-agently.md](references/langchain-to-agently.md).
 - LangGraph graphs, state, checkpoints, interrupts, streams, or subgraphs:
@@ -26,6 +19,13 @@ Honor requested formats. Use Mermaid or text diagrams only on explicit request.
   Workflows: [llamaindex-to-agently.md](references/llamaindex-to-agently.md).
 - CrewAI Agents, Tasks, Crews, Processes, Flows, tools, memory, or knowledge:
   [crewai-to-agently.md](references/crewai-to-agently.md).
+
+## Scope
+
+Use this Skill only when a source-framework system already exists. Do not
+translate class names one for one. Inventory the source's observable semantics,
+assign each to an Agently owner, and preserve those semantics with representative
+before/after evidence.
 
 ## Agently Owner Map
 

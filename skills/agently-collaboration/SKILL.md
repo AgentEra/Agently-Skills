@@ -5,15 +5,24 @@ description: "Use for coding-agent conversation communication across any project
 
 # Conversation and Collaboration
 
-Own how the coding agent communicates with people and preserves the current
-work across rounds. Apply alongside the task's professional method, regardless
-of framework. The domain Skill owns how to execute and accept that work.
+## Quick index
+
+- Assess a claim or proposed solution → [premises](#check-the-premises-of-a-request-before-acting) and [alternatives](#consider-alternatives-when-they-could-change-the-decision).
+- Explain results → [main point](#lead-with-the-task-and-its-main-point), [language](#use-familiar-and-defined-language) and [reader check](#check-the-message-from-the-readers-position).
+- Report progress or transfer work → [current taskboard](#make-progress-understandable) and [handoffs](references/taskboard-and-handoffs.md).
+- Configure recurring use → [installation and ownership](#installation-and-ownership). Ordinary use grants no configuration changes.
 
 For any process design, explanation or review, show and inspect a diagram
 in this response, even for a simple sequence. Reuse a suitable view in the current deliverable. A status update alone needs no new diagram.
 Before drawing, read [diagram guidance](../agently-product-design/references/diagram-and-board.md)
 separately if installed. Otherwise render a native visual or SVG with preview.
 Honor requested formats. Use Mermaid or text diagrams only on explicit request.
+
+## Scope
+
+Own how the coding agent communicates with people and preserves the current
+work across rounds. Apply alongside the task's professional method, regardless
+of framework. The domain Skill owns how to execute and accept that work.
 
 ## Check the premises of a request before acting
 

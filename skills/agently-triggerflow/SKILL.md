@@ -5,31 +5,31 @@ description: Use when developer-owned execution needs inspectable branching, con
 
 # Agently TriggerFlow
 
+## Quick index
+
+- Choosing between one run and an application workflow → [scope](#scope) and [dependencies](#topology-first).
+- Designing, explaining or reviewing a process → read [diagram guidance](../agently-product-design/references/diagram-and-board.md) separately if installed.
+  Even for a simple sequence, render, inspect and show an SVG or native diagram in this response.
+  Honor the requested format. Use Mermaid or text diagrams only on explicit request. Show what triggers each step, what can proceed independently and what each consumer waits for.
+- Graph construction, state, lifecycle, Stage bridging, and main-repo examples:
+  [overview](references/overview.md).
+- Pause/resume snapshots, resource restoration, retention, and restart claims:
+  [recovery](references/recovery.md).
+- Optional runtime guidance versus required external wait:
+  [runtime-intervention](references/runtime-intervention.md).
+- Stable application stream projection: [stream-bridge](references/stream-bridge.md).
+- Workflow graphs, exports, and execution traces: [Graph and observation](references/flow-graph.md).
+- Full value/signal topology review:
+  [execution-topology-validation](../agently-agentic-design/references/execution-topology-validation.md).
+- Direct Stage scopes, settlement, bridges, channels, or listeners use
+  `agently-stage`.
+
+## Scope
+
 Use TriggerFlow when the application owns visible multi-stage execution
 semantics. Use ModelRequest/AgentExecution for one bounded request/run, and use
 `agent.create_task(...)` when one Agent owns a long task's planning, evidence,
 verification, and repair without application-authored stage topology.
-
-## Read by Need
-
-- Graph construction, state, lifecycle, Stage bridging, and main-repo examples:
-  `references/overview.md`.
-- Pause/resume snapshots, resource restoration, retention, and restart claims:
-  `references/recovery.md`.
-- Optional runtime guidance versus required external wait:
-  `references/runtime-intervention.md`.
-- Stable application stream projection: `references/stream-bridge.md`.
-- Workflow graphs, exports, and execution traces: [Graph and observation](references/flow-graph.md).
-- Full value/signal topology review:
-  `../agently-agentic-design/references/execution-topology-validation.md`.
-- Direct Stage scopes, settlement, bridges, channels, or listeners use
-  `agently-stage`.
-
-For any process design, explanation or review, show and inspect a diagram
-in this response, even for a simple sequence. Show what triggers each step, what can proceed independently and what each consumer waits for.
-Before drawing, read [diagram guidance](../agently-product-design/references/diagram-and-board.md)
-separately if installed. Otherwise render a native visual or SVG with preview.
-Honor requested formats. Use Mermaid or text diagrams only on explicit request.
 
 ## Topology First
 

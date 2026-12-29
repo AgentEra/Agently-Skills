@@ -1,5 +1,7 @@
 # Project Framework
 
+[Scope](#start-from-the-minimum-shape) · [Layout](#information-locality) · [Request contracts](#prompt-and-modelrequest-contracts) · [Verification](#testing-and-evidence)
+
 Use this reference to initialize or refactor an Agently project without turning
 logical stages into a fixed directory tree. Plan the real owner and consumer
 topology first, then create the smallest physical layout that carries it.

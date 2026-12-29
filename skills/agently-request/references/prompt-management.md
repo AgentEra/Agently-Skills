@@ -1,5 +1,7 @@
 # Agently Prompt Management
 
+[Design](#collaborative-prompt-design-and-review) · [Inspect a request](#show-a-business-prompt-for-review) · [Isolation](#reusable-agent-request-isolation) · [Context](#request-local-context)
+
 Use this reference when the core problem is how prompt state should be
 structured before one request or request family runs.
 

@@ -1,5 +1,7 @@
 # Execution Topology Validation
 
+[Nodes](#required-node-standard) · [Edges](#required-edge-standard) · [Identity](#carrier-and-repair-identity) · [Procedure](#evaluation-procedure) · [Verdict](#verdict-standard)
+
 Use this reference to diagnose or evaluate a complex Agently run that contains
 multiple ModelRequests, TriggerFlow chunks, business blocks, Actions, TaskWorkspace
 readbacks, external waits, repairs, or terminal gates.

@@ -1,5 +1,7 @@
 # Task Context, Files, Records, and Real-World Skills
 
+[Select sources](#taskcontext-and-contextreader) · [Files](#taskworkspace) · [Durable facts](#recordstore) · [Installed skills](#skilllibrary) · [Run binding](#agentexecution-skill-binding)
+
 Use this reference when a task must assemble information from several sources,
 progressively disclose it to an Agent/model, work with task files, persist
 records, or consume installed real-world Skills.

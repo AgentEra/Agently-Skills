@@ -5,25 +5,12 @@ description: "Use for Agently request-side setup and contracts: model settings, 
 
 # Agently Request
 
-Use this Skill when the work can be owned by one ModelRequest family. Use
-`agently-triggerflow` when a later semantic step needs a tool result, system
-lookup, approval, artifact readback, or host computation produced after the
-first request, or when branching, concurrency, retry, or pause/resume must stay
-visible in the application lifecycle.
+## Quick index
 
-For multi-round Prompt collaboration, use
-[Conversation and Collaboration](../agently-collaboration/SKILL.md) for task
-context, progress, decisions and handoffs; this Skill owns request execution
-and validation.
-
-For any process design, explanation or review, show and inspect a diagram
-in this response, even for a simple sequence. Show the relevant inputs, events and consumers. An isolated parameter definition is not a flow.
-Before drawing, read [diagram guidance](../agently-product-design/references/diagram-and-board.md)
-separately if installed. Otherwise render a native visual or SVG with preview.
-Honor requested formats. Use Mermaid or text diagrams only on explicit request.
-
-## Read by Need
-
+- One request or a sequence of dependent steps → [choose the owner](#scope), then check the [request contract](#request-contract).
+- Designing, explaining or reviewing a process → read [diagram guidance](../agently-product-design/references/diagram-and-board.md) separately if installed.
+  Even for a simple sequence, render, inspect and show an SVG or native diagram in this response.
+  Honor the requested format. Use Mermaid or text diagrams only on explicit request. Show the relevant inputs, events and consumers. An isolated parameter definition is not a flow.
 - Independent model roles, image modes/direct output, audio task input, say or embed:
   [model-capabilities.md](references/model-capabilities.md); development API, check installed support.
 - Independent TTS/STT, Agent audio binding, continuous audio bytes, or output
@@ -33,7 +20,7 @@ Honor requested formats. Use Mermaid or text diagrams only on explicit request.
   [model-setup.md](references/model-setup.md).
 - Request responsibility, effect tuning, input/output sufficiency or redundancy,
   collaborative review, Prompt config/references, reusable contracts or inheritance:
-  [prompt-management.md](references/prompt-management.md).
+  [prompt management](references/prompt-management.md) and an optional [worked example](references/prompt-collaboration-example.md).
 - Structured output, Pydantic, ensure/validation, streaming formats, or direct
   long-output delivery: [output-control.md](references/output-control.md).
 - Reusing one request result as text/data/meta or consuming its streams:
@@ -44,6 +31,19 @@ Honor requested formats. Use Mermaid or text diagrams only on explicit request.
   citations: [knowledge-base.md](references/knowledge-base.md).
 - Cross-source progressive disclosure and real-world Skills:
   [context-and-skills.md](../agently/references/context-and-skills.md).
+
+## Scope
+
+Use this Skill when the work can be owned by one ModelRequest family. Use
+`agently-triggerflow` when a later semantic step needs a tool result, system
+lookup, approval, artifact readback, or host computation produced after the
+first request, or when branching, concurrency, retry, or pause/resume must stay
+visible in the application lifecycle.
+
+For multi-round Prompt collaboration, use
+[Conversation and Collaboration](../agently-collaboration/SKILL.md) for task
+context, progress, decisions and handoffs; this Skill owns request execution
+and validation.
 
 ## Request Contract
 
