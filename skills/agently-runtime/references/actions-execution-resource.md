@@ -1,5 +1,7 @@
 # Action and ExecutionResource Boundaries
 
+[Ownership](#ownership) · [Usage](#application-surface) · [Permissions](#permission-profiles) · [Failures](#failure-behavior)
+
 Use this reference when deciding whether a capability is a callable Action, a
 managed live dependency, a file boundary, or durable storage.
 

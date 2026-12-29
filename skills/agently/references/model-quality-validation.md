@@ -1,5 +1,7 @@
 # Model Quality Validation
 
+[Order of checks](#prerequisites-and-evaluation-order) · [Criteria](#ground-each-review-criterion) · [Repeated runs](#calibrate-quality-across-repeated-runs) · [Before live tests](#simulation-first-experiment-gate)
+
 Use this reference when an Agently project needs to classify intent, choose a
 business scenario, evaluate model output quality, grade a response, or test
 semantic behavior.

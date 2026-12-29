@@ -1,5 +1,7 @@
 # Agently Action Runtime
 
+[Planning](#action-planning-and-agenttask) · [Calling code](#programmatic-action-calling) · [File delivery](#agenttask-file-delivery) · [Tools](#mcp-and-acp) · [Verification](#observation-and-testing)
+
 Use this reference for callable Actions, built-in Search/Browse/Cmd, MCP/ACP,
 Action planning/dispatch, artifacts, TaskWorkspace file Actions, policy, and
 AgentTask Action evidence.

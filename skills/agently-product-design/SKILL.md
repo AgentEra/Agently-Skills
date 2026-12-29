@@ -5,18 +5,25 @@ description: 从需求形成或评审产品与技术方案，明确功能、角�
 
 # 应用设计方法
 
-## 按用户要拿到的结果直接进入
+## 快速索引
+
+按需要判断的事选读。先单独读对应段落，返回不完整时补读。已读且未变化的内容可复用。查具体方法或来源可直达[专题索引](#专题索引)。
+
+- **界面入口、操作或状态变化** → [界面设计](modules/app-experience.md#从需求到可评审的界面设计)。讨论时也用 [Wireflow](references/design-deliverables.md#wireflow先有界面再连接界面状态) 连接实际控件和前后界面，显示变化与保留项。
+- **形成或评审方案** → [设计讨论](#形成设计并在本轮呈现)。重大变更先查[现行架构](modules/solution-design.md#现行架构与变更影响)，画出职责与归属。设计、讲解或评审流程都要配流程图。
+- **以上图稿及单独绘图** → 先单独读[画板指导](references/diagram-and-board.md)。默认 SVG，渲染、打开判读并嵌入答复，也可用宿主原生图形。字符图和 Mermaid 仅限用户明确指定。
+- **阶段规划或多人协作** → [按收益拆分阶段](modules/solution-design.md#按可见收益拆解交付阶段)，按[角色与行为](modules/role-behavior-coverage.md)检查权限和交接。
+- **实现或验收界面** → [应用体验](modules/app-experience.md#严格遵从界面任务的完成门槛)。沿用规范和公共组件，对照采用稿与同类页面，分别查功能、交互和实际画面。
+- **接口或后台性能** → [等待与重复开销](references/performance-guidance.md)，也适用于直接改代码。
+- **整理、编辑或解读材料** → [文稿与导读](#文稿与导读)。改动产品行为、职责或权限时先按设计处理。
+
+## 确定范围
 
 已有方案、图稿或多轮讨论时，先按[判断已有成果如何使用](references/common-review.md#判断已有成果如何使用)确定改动范围。仅整理或转交已定成果时，从有效稿件出发，按[文档表达](modules/document-expression.md)交付。
 
 沿用前文明确的对象、受众、约束与已定事项。凡需决定产品如何运行、谁负责或哪些操作改由系统处理，先按设计检查受影响的部分。仅改善可读性或转写已定方案时保留原有设计。
 
-- **决定如何设计或评审现有方案**。即使最终要写成文档，也先按[设计](#形成设计并在本轮呈现)检验方案。只解释概念、价值或偏好时按需用文字。
-- **根据已有材料另作说明、速查或导读**。先单独读[阅读总览与长文解读](references/reading-overview.md)组织成稿。逐条核对原文中改变结果的条件，分清哪些结果到此结束、哪些允许继续。讲流程仍须[配图](#绘图和审图)。
-- **修订原稿的表达**。走[编辑已有稿件](#编辑已有稿件)，纯文字编辑跳过产品设计步骤。
-- **画图、改图或讲解流程**。按[绘图和审图](#绘图和审图)交付。**接口与后台服务性能**，包括直接改代码，查[等待与重复开销](references/performance-guidance.md)。
-
-只读适用章节。长资料先定位标题，分开取回所需段落。若回传截断，补读缺少的部分。已读且未变化的内容直接复用。
+只解释概念、价值或偏好时按需用文字。短追问继承前文的设计对象和验收要求。
 
 ## 形成设计并在本轮呈现
 
@@ -38,17 +45,25 @@ description: 从需求形成或评审产品与技术方案，明确功能、角�
 
 ## 绘图和审图
 
-单独读[画板指导](references/diagram-and-board.md)，用同一示例串起必要视图。默认在工作区绘制 SVG，渲染、打开并沿路径复核，答复嵌入可见图稿，再解释取舍。也可用宿主原生图形。只有用户明确指定才用 Mermaid 或字符图。
+按[画板指导](references/diagram-and-board.md)用同一示例串起必要视图。使用 SVG 时在工作区生成文件。沿路径复核，先展示图稿再解释取舍。审图时核对读者能否从图中判断关键关系，再按实际展示尺寸检查。
 
-## 需要深入时
+## 文稿与导读
 
-- 独立文档的撰写与读者走查用[文档表达](modules/document-expression.md)。
-- 方案取舍、机制或按收益分阶段，查[方案设计](modules/solution-design.md)。权限与多人交接，查[角色与行为](modules/role-behavior-coverage.md)。
-- 页面结构、布局、操作与运行走查，查[应用体验](modules/app-experience.md)。沿用现有规范和公共组件，分别验证功能、交互、实际画面与同类一致性。交互报告按文档检查。
+- 独立文档和交互报告的撰写与读者走查用[文档表达](modules/document-expression.md)。
+- **根据已有材料另作说明、速查或导读**。先单独读[阅读总览与长文解读](references/reading-overview.md)组织成稿。逐条核对原文中改变结果的条件，分清哪些结果到此结束、哪些允许继续。讲流程仍须[配图](#绘图和审图)。
+- **修订原稿的表达**。走[编辑已有稿件](#编辑已有稿件)，纯文字编辑跳过产品设计步骤。
 
 ## 编辑已有稿件
 
 直接用[稿件编辑方法](references/prose-editing.md)。通读后独立判断语言与结构。语言普遍难懂时先提取不沿用原句的提纲，再判断结构。按授权与判断选择局部润色、表达重写、结构改写或全面改写。把原文中为核心概念取的名称直接带入初稿，让读者通过解释理解原名。反复出现的表达缺陷也要改。逐段润色并对照原稿，按委托交还整稿或选段。技术文章补查[论证与因果](references/document-writing.md#技术文章的论证检查)。
+
+## 专题索引
+
+按当前问题选读。专题用于深入核对，设计和验收仍按本轮任务选择。
+
+- 界面与走查 → [交互规范](references/interaction-system.md)、[布局与渐进展示](references/progressive-disclosure-layout.md)、[按故事走查](references/walkthrough-guide.md)和[示例](references/example-service-request.md)。
+- 图稿 → [图型与布局复核](references/diagram-review.md)、[视觉叙事](references/visual-storytelling.md)、[概念插图](references/concept-illustrations.md)、[生成图设计与核对](references/imagegen-design.md)。
+- 核对方法的依据与适用范围 → [应用设计](references/app-method-origin.md)、[设计资料](references/design-reading-notes.md)、[文档方法](references/document-method-origin.md)、[简化技术英语](references/ste100-writing.md)。
 
 ## 共同方法与协作
 

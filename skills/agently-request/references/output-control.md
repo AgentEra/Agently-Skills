@@ -1,5 +1,7 @@
 # Agently Output Control
 
+[Business rules](#rule-first-business-validation) · [Output shaping](#ordinary-output-control) · [Failed continuation](#diagnose-zero-update-continuation) · [Final validation](#complete-instant-fields-and-output-validation-4149)
+
 Continuation naming: on the 4.1.4.8 development line prefer
 `.auto_continue(enabled=True)`. Released `.ensure_long_output(...)` remains a
 compatibility alias to the same implementation and is the spelling to use on

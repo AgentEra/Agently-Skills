@@ -5,19 +5,12 @@ description: "Use for Agently-Stage process-local task lifetime and sync/async i
 
 # Agently Stage
 
-Agently 4.1.4.7+ requires `agently-stage>=0.3.8,<0.4.0`. Use Stage for
-process-local lifetime, call-shape bridging, replay channels, and local listener
-dispatch. These APIs are independently useful, while Agently also uses Stage as
-a private runtime mechanism.
+## Quick index
 
-For any process design, explanation or review, show and inspect a diagram
-in this response, even for a simple sequence. Show who initiates each transition and when it takes effect. A single API fact is not a flow.
-Before drawing, read [diagram guidance](../agently-product-design/references/diagram-and-board.md)
-separately if installed. Otherwise render a native visual or SVG with preview.
-Honor requested formats. Use Mermaid or text diagrams only on explicit request.
-
-## Read by Need
-
+- Choosing between local task lifetime and application workflow → [scope](#scope).
+- Designing, explaining or reviewing a process → read [diagram guidance](../agently-product-design/references/diagram-and-board.md) separately if installed.
+  Even for a simple sequence, render, inspect and show an SVG or native diagram in this response.
+  Honor the requested format. Use Mermaid or text diagrams only on explicit request. Show who initiates each transition and when it takes effect. A single API fact is not a flow.
 - Stage scopes/backend selection, `StageHandle`, settlement, cancellation,
   caller-loop task ownership, pressure, idle timeout, and snapshots:
   [task-lifecycle.md](references/task-lifecycle.md).
@@ -28,9 +21,15 @@ Honor requested formats. Use Mermaid or text diagrams only on explicit request.
   orchestration: use `agently-triggerflow`.
 - Actions, ExecutionResources, TaskWorkspace, RecordStore, services, or
   runtime diagnostics: use `agently-runtime`.
-
 - Performance, thread budgets, batching, replay costs and optional notification grouping:
   [performance.md](references/performance.md).
+
+## Scope
+
+Agently 4.1.4.7+ requires `agently-stage>=0.3.8,<0.4.0`. Use Stage for
+process-local lifetime, call-shape bridging, replay channels, and local listener
+dispatch. These APIs are independently useful, while Agently also uses Stage as
+a private runtime mechanism.
 
 ## Boundary
 

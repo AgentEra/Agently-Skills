@@ -5,6 +5,37 @@ description: "Use to design, understand, tune, or audit a non-trivial model work
 
 # Agently Agentic Design
 
+## Quick index
+
+- Designing a model system → [stage and scope](#project-stage-and-scope), then [core workflow](#core-workflow).
+- Diagnosing an existing flow → [current requests and handoffs](#review-an-existing-flow-or-evaluate-a-change). Keep observed contracts separate from proposals.
+- Planning a test or reporting results → [experiment evidence](references/observability-and-validation.md#experiment-and-ab-evidence).
+- Selecting a mechanism → [design references](#read-by-design-question). Before delivery check the [completion gate](#completion-gate).
+
+For any process design, explanation or review, show and inspect a diagram
+in this response, even for a simple sequence. Keep request and Host handoffs visible. A single factual lookup is not a flow.
+Before drawing, read [diagram guidance](../agently-product-design/references/diagram-and-board.md)
+separately if installed. Otherwise render a native visual or SVG with preview.
+Honor requested formats. Use Mermaid or text diagrams only on explicit request.
+
+## Read by Design Question
+
+- Owner matrix, project layers, terminology, state/storage, and stable flow
+  versus submitted DAG: [system-boundaries](references/system-boundaries.md).
+- Model-node definitions, effect tuning, data-flow correctness/redundancy,
+  flow-first review, prompt/output contracts, same-response consumption,
+  fan-out, joins, and `instant`: [model-request-topology](references/model-request-topology.md).
+- Full planned-versus-observed value/signal audit:
+  [execution-topology-validation](references/execution-topology-validation.md).
+- TaskContext packages, TaskWorkspace/RecordStore evidence, trusted selection
+  keys, refs, citations, snapshots, and fail-closed joins:
+  [information-and-evidence-design](references/information-and-evidence-design.md).
+- Concurrency, retries, repair, replan, approval, pause/resume, cancellation,
+  close, pressure, and planned long-form section generation:
+  [lifecycle-and-pressure-design](references/lifecycle-and-pressure-design.md).
+- RuntimeEvents, lineage, request telemetry, model-quality review, and
+  experiment comparison: [observability-and-validation](references/observability-and-validation.md).
+
 ## Product and collaboration boundaries
 
 Use this for cross-owner contracts. Leave execution to its mechanism owner.
@@ -26,24 +57,11 @@ permission. Route unclear product ownership through `agently`.
 
 ## Review an existing flow or evaluate a change
 
-For questions about existing model duties, tuning, data loss, redundancy or
-Host boundaries, use the unchanged case without waiting for “Prompt review”.
-Give the finding and reconstruct the current system before proposing fixes.
-Read just the [question-to-evidence checks](references/model-request-topology.md#collaborative-flow-and-handoff-review) for this review.
-At each decision distinguish facts available then from facts learned later.
-
-1. [Business flow diagram](references/model-request-topology.md#flow-presentation).
-   Trace people, Host and model handoffs. Identify the earliest divergence and
-   mark uncertain links.
-2. [Current requests](../agently-request/references/prompt-management.md#show-a-business-prompt-for-review).
-   For each distinct step show available evidence, actual input, instruction,
-   output contract, observed return and next consumer. Group related steps for
-   comparison while keeping each contract distinct. Retain the actual values
-   that explain the outcome, including the observed discrepancy. Keep proposed
-   replacements separate from what each step actually received and returned.
-
-With fixes hidden, can readers explain both local compliance and the business
-outcome? Confirm consequential changes and recheck affected handoffs.
+For tuning, missing information or unclear responsibilities, first follow
+[the existing-flow review](references/flow-review.md) using the unchanged case.
+Show the observed business flow and each current request’s actual inputs,
+instructions, returns and downstream use. Keep proposed changes separate.
+Recheck affected handoffs after authorized changes.
 
 For [quality evaluation](references/observability-and-validation.md#experiment-and-ab-evidence)
 distinguish a plan, an authorized run and analysis of recorded results.
@@ -82,11 +100,6 @@ Standalone metrics and factual answers do not need the whole audit.
 
 Apply the shared collaboration language and record conventions.
 
-For any process design, explanation or review, show and inspect a diagram
-in this response, even for a simple sequence. Keep request and Host handoffs visible. A single factual lookup is not a flow.
-Before drawing, read [diagram guidance](../agently-product-design/references/diagram-and-board.md)
-separately if installed. Otherwise render a native visual or SVG with preview.
-Honor requested formats. Use Mermaid or text diagrams only on explicit request.
 For non-trivial flows reuse the project topology. Record each invariant and
 owner, planned node and boundary reason, value/event edge with its producer,
 validation and consumer, and why every node, field and artifact is needed.
@@ -102,23 +115,7 @@ satisfy its local contract and create observable progress, but it does not need
 to claim whole-task completion. Unknown or deferred work remains explicit;
 terminal results and irreversible effects still require full acceptance.
 
-## Read by Design Question
-
-- Owner matrix, project layers, terminology, state/storage, and stable flow
-  versus submitted DAG: `references/system-boundaries.md`.
-- Model-node definitions, effect tuning, data-flow correctness/redundancy,
-  flow-first review, prompt/output contracts, same-response consumption,
-  fan-out, joins, and `instant`: `references/model-request-topology.md`.
-- Full planned-versus-observed value/signal audit:
-  `references/execution-topology-validation.md`.
-- TaskContext packages, TaskWorkspace/RecordStore evidence, trusted selection
-  keys, refs, citations, snapshots, and fail-closed joins:
-  `references/information-and-evidence-design.md`.
-- Concurrency, retries, repair, replan, approval, pause/resume, cancellation,
-  close, pressure, and planned long-form section generation:
-  `references/lifecycle-and-pressure-design.md`.
-- RuntimeEvents, lineage, request telemetry, model-quality review, and
-  experiment comparison: `references/observability-and-validation.md`.
+## Implementation owners
 
 After ownership is clear:
 
