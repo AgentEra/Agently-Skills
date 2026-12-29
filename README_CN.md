@@ -54,6 +54,16 @@ v3 不再提供独立 TaskDAG Skill。TaskDAG 是提交或模型生成的无环�
 
 本机标准安装选择正式的 `app`、`migration`、`product-design`、`writing` 和／或 `collaboration` bundle；`design-compat` 仅供明确需要旧入口的调用方。更新前对比本地差异，保留有实际用途、明确特性／版本、能力检查及证据边界的开发补充，不把预览指导当作已发布支持。冗余本机别名在可恢复备份后退役；适用宿主不同的工作方式分别保留。Spotkit 是产品设计可选的外部插图辅助 Skill，不是 Agently 的强制依赖。
 
+### 按工作内容安装
+
+```bash
+python scripts/install.py --bundle app --dry-run
+python scripts/install.py --bundle app
+python scripts/install.py --bundle migration writing
+```
+
+第一条预览应用开发组合，第二条实际安装。第三条是另一种选择，同时安装迁移和写作组合，共用技能只装一次。应用开发和迁移都包含应用设计，工作流可以直接读取画板指导。单独汇报和交接用 `--bundle collaboration`，需要完整绘图方法时用 `--bundle collaboration product-design`。指定单项用 `--skills`，与 `--bundle` 二选一。未指定时仍安装全部正式技能。
+
 ### Codex 显示语种
 
 十个正式技能共用一份[中英 UI 词典](locales/skill-ui.json)。仓库默认分发英文显示名；技术 ID 和调用名称保持不变。Codex 读取的是静态名称，本工具在安装／更新时选择语种，不会随每轮会话语言实时切换。
@@ -110,6 +120,7 @@ export AGENT=codex
 for skill in \
   agently \
   agently-collaboration \
+  agently-product-design \
   agently-agentic-design \
   agently-request \
   agently-runtime \

@@ -157,7 +157,7 @@ def read_file(dest: Path, relative: str) -> bytes | None:
 
 
 def apply(root: Path, dest: Path, locale: str | None = None, skills: list[str] | None = None,
-          ui_only: bool = False, dry_run: bool = False) -> dict:
+          ui_only: bool = False, dry_run: bool = False, bundle_ids: list[str] | None = None) -> dict:
     data = catalog(root)
     source_root = (root / 'skills').resolve()
     dest = dest.expanduser().absolute()
@@ -171,6 +171,16 @@ def apply(root: Path, dest: Path, locale: str | None = None, skills: list[str] |
     if selected_locale not in data['locales']:
         raise ValueError(f'Unsupported locale: {selected_locale}')
     entries = data['locales'][selected_locale]
+    if bundle_ids is not None:
+        if skills is not None or not bundle_ids:
+            raise ValueError('Select bundles or individual skills, not both')
+        manifest = json.loads((root / 'bundles/manifest.json').read_text())
+        available = {b['id']: b['active_skills'] for b in manifest['bundles']
+                     if b['id'] != 'design-compat'}
+        unknown = set(bundle_ids) - set(available)
+        if unknown:
+            raise ValueError('Unknown or retired bundle: ' + ', '.join(sorted(unknown)))
+        skills = sorted({name for key in bundle_ids for name in available[key]})
     selected = sorted(skills if skills is not None else
                       [n for n in entries if not ui_only or (dest / n / 'SKILL.md').exists()])
     if not selected or len(selected) != len(set(selected)) or not set(selected) <= set(entries):
@@ -322,7 +332,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dest', type=Path, default=Path(os.environ.get('CODEX_HOME', str(Path.home() / '.codex'))) / 'skills')
     parser.add_argument('--locale', help='en or zh-CN; omitted: saved preference, then English')
-    parser.add_argument('--skills', nargs='+', help='Canonical skill IDs; default: all (UI-only: existing)')
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument('--skills', nargs='+', help='Canonical skill IDs; default: all (UI-only: existing)')
+    selection.add_argument('--bundle', nargs='+', action='extend', dest='bundle_ids',
+                           help='Combine named bundles from bundles/manifest.json, excluding design-compat')
     parser.add_argument('--ui-only', action='store_true', help='Only configure existing skill UI and save language')
     parser.add_argument('--dry-run', action='store_true')
     modes = parser.add_mutually_exclusive_group()
@@ -335,7 +348,9 @@ def main() -> int:
         elif args.write_defaults:
             write_defaults(ROOT)
         else:
-            print(json.dumps(apply(ROOT, args.dest, args.locale, args.skills, args.ui_only, args.dry_run), ensure_ascii=False, indent=2))
+            result = apply(ROOT, args.dest, args.locale, args.skills, args.ui_only, args.dry_run,
+                           bundle_ids=args.bundle_ids)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
     except (ValueError, OSError, KeyError, yaml.YAMLError) as error:
         print(f'Error: {error}', file=sys.stderr)
         return 1

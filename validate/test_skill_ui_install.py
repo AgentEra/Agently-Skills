@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -131,6 +132,44 @@ class SkillUIInstallTests(unittest.TestCase):
         extra.unlink()
         self.git('remote', 'set-url', 'origin', 'https://example.invalid/fork')
         self.assertIsNone(installer.source_revision(self.root, name, installer.source_files(self.root, name)))
+
+    def test_bundle_selection_installs_shared_methods_once(self):
+        args = dict(bundle_ids=['app', 'migration', 'writing'])
+        plan = installer.apply(self.root, self.dest, dry_run=True, **args)
+        self.assertFalse(self.dest.exists())
+        result = installer.apply(self.root, self.dest, **args)
+        self.assertEqual(result['skills'], plan['skills'])
+        self.assertEqual(result['skills'], sorted(self.catalog['locales']['en']))
+        self.assertFalse(installer.apply(self.root, self.dest, **args)['changed_files'])
+
+    def test_bundle_rejects_bad_selection_before_write(self):
+        for kwargs in (dict(bundle_ids=['app', 'invalid']), dict(bundle_ids=['design-compat']),
+                       dict(bundle_ids=[]), dict(bundle_ids=['app'], skills=['agently'])):
+            with self.assertRaises(ValueError):
+                installer.apply(self.root, self.dest, **kwargs)
+        self.assertFalse(self.dest.exists())
+
+    def test_application_bundle_cli_provides_board_without_migration(self):
+        subprocess.run([sys.executable, str(ROOT / 'scripts/install.py'),
+                        '--bundle', 'app', '--dest', str(self.dest)], check=True, stdout=subprocess.PIPE)
+        self.assertTrue((self.dest / 'agently-product-design/references/diagram-and-board.md').is_file())
+        self.assertTrue((self.dest / 'agently-triggerflow/SKILL.md').is_file())
+        self.assertFalse((self.dest / 'agently-migration').exists())
+
+    def test_repeated_bundle_flags_merge_without_unrequested_skills(self):
+        output = subprocess.check_output([sys.executable, str(ROOT / 'scripts/install.py'),
+                                          '--bundle', 'collaboration', '--bundle', 'product-design',
+                                          '--dry-run', '--dest', str(self.dest)])
+        self.assertEqual(json.loads(output)['skills'], ['agently-collaboration', 'agently-product-design'])
+        self.assertFalse(self.dest.exists())
+
+    def test_lightweight_install_and_ui_only_keep_scope(self):
+        result = installer.apply(self.root, self.dest, bundle_ids=['collaboration'])
+        self.assertEqual(result['skills'], ['agently-collaboration'])
+        before = self.snapshot()
+        with self.assertRaises(ValueError):
+            installer.apply(self.root, self.dest, 'zh-CN', bundle_ids=['app'], ui_only=True)
+        self.assertEqual(before, self.snapshot())
 
     def test_writing_entry_installs_its_shared_methods(self):
         result = installer.apply(self.root, self.dest, 'zh-CN', skills=['agently-writing-and-editing'])

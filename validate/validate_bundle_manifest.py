@@ -13,6 +13,7 @@ EXPECTED_BUNDLE_IDS = {"app", "migration", "product-design", "design-compat", "c
 APP_ORDER = [
     "agently",
     "agently-collaboration",
+    "agently-product-design",
     "agently-agentic-design",
     "agently-request",
     "agently-runtime",
@@ -20,7 +21,7 @@ APP_ORDER = [
     "agently-triggerflow",
 ]
 MIGRATION_EXTRA_ORDER = ["agently-migration"]
-EXPECTED_CATALOG = set(APP_ORDER + MIGRATION_EXTRA_ORDER + ["agently-product-design", "agently-writing-and-editing", "agently-design"])
+EXPECTED_CATALOG = set(APP_ORDER + MIGRATION_EXTRA_ORDER + ["agently-writing-and-editing", "agently-design"])
 RETIRED_SKILL = "agently-" + "dynamic-task"
 
 
@@ -82,7 +83,7 @@ def main() -> None:
     migration_set = set(migration_active) if isinstance(migration_active, list) else set()
     extra_set = set(MIGRATION_EXTRA_ORDER)
 
-    check("app_exact", app_active == APP_ORDER, "app bundle has the seven current application skills in install order", failures, passes)
+    check("app_exact", app_active == APP_ORDER, "app includes product and diagram guidance in install order", failures, passes)
     check("migration_base", migration.get("base_bundle") == "app", "migration extends app", failures, passes)
     check("migration_exact", migration_active == APP_ORDER + MIGRATION_EXTRA_ORDER, "migration contains app plus only agently-migration", failures, passes)
     check("migration_union", migration_set == app_set | extra_set, "migration equals app union migration extras", failures, passes)
@@ -90,6 +91,10 @@ def main() -> None:
     check("collaboration_standalone", bundle_map.get("collaboration", {}).get("active_skills") == ["agently-collaboration"], "conversation guidance installs without framework or product skills", failures, passes)
     check("product_standalone", bundle_map.get("product-design", {}).get("active_skills") == ["agently-product-design"], "product has no framework dependency", failures, passes)
     check("writing_shared_methods", bundle_map.get("writing", {}).get("active_skills") == ["agently-writing-and-editing", "agently-product-design"], "writing entry includes its shared methods", failures, passes)
+    for name in ("app", "migration", "writing", "product-design"):
+        check(f"{name}_diagram_source", "agently-product-design" in bundle_map.get(name, {}).get("active_skills", [])
+              and (SKILLS / "agently-product-design/references/diagram-and-board.md").is_file(),
+              "diagram guidance is available in the bundle", failures, passes)
     check("compat_exact", bundle_map.get("design-compat", {}).get("active_skills") == ["agently-agentic-design", "agently-design"], "legacy alias installs its replacement", failures, passes)
     check("manifest_catalog_union", set().union(*(set(b.get("active_skills", [])) for b in bundles)) == actual_catalog, "bundle union equals the public skills directory", failures, passes)
 

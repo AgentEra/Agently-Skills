@@ -58,6 +58,16 @@ The former `app-design-method` is now `agently-product-design`, without an old-n
 
 Standard local installations select the canonical `app`, `migration`, `product-design`, `writing` and/or `collaboration` bundles; `design-compat` is only for an explicitly needed old caller. Before updating, compare local changes and preserve useful development supplements with a declared feature/version, capability check and known evidence limits. Do not treat preview guidance as released support. Retire redundant local aliases after a recoverable backup; keep distinct host-specific workflows. Spotkit is an optional external illustration Skill used by product design, not a required Agently dependency.
 
+### Install by task
+
+```bash
+python scripts/install.py --bundle app --dry-run
+python scripts/install.py --bundle app
+python scripts/install.py --bundle migration writing
+```
+
+The first two commands preview and install the application bundle. The third is an alternative that combines migration and writing, installing each shared skill once. App and migration both include product design for diagram guidance. For reporting and handoffs alone use `--bundle collaboration`. Add full drawing guidance with `--bundle collaboration product-design`. Choose either `--skills` or `--bundle`. Omitting both still installs the full catalog.
+
 ### Codex display language
 
 The ten canonical skills share one [English/Chinese UI dictionary](locales/skill-ui.json). Shipped metadata uses English; technical skill IDs and invocation names stay unchanged. Codex reads one static display name, so this tool selects the language at installation/update time rather than following each conversation's language.
@@ -146,6 +156,7 @@ Install the `app` bundle for new Agently applications:
 for skill in \
   agently \
   agently-collaboration \
+  agently-product-design \
   agently-agentic-design \
   agently-request \
   agently-runtime \
