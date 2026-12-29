@@ -47,8 +47,9 @@ outcome? Confirm consequential changes and recheck affected handoffs.
 
 For [quality evaluation](references/observability-and-validation.md#experiment-and-ab-evidence)
 distinguish a plan, an authorized run and analysis of recorded results.
-Conclusions require observations. Standalone metrics and factual answers
-do not need the whole audit.
+When choosing or reassessing a method, check [other approaches and explanations](../agently-collaboration/SKILL.md#consider-alternatives-when-they-could-change-the-decision)
+that could change the choice of baseline or test. Conclusions require observations.
+Standalone metrics and factual answers do not need the whole audit.
 
 ## Core Workflow
 

@@ -17,6 +17,10 @@ Read the whole request, including earlier turns. Identify what the user is askin
 
 交付文稿时，按[成稿用途](../agently-product-design/references/common-review.md#按用途选择结构与标题)区分正式文稿、辅助解读和现场速查。用户提问的句式不决定文稿的体例。
 
+When researching a problem, choosing a direction or planning a comparison,
+[check alternatives against the goal](../agently-collaboration/SKILL.md#consider-alternatives-when-they-could-change-the-decision)
+alongside the relevant specialist. Keep fixed assignments within scope.
+
 For mixed work, establish the substantive answer before editing its presentation. Respect the requested scope, format and stack. Ask only if the remaining ambiguity would materially change the work. If the writing entry is missing, use [editing](../agently-product-design/references/prose-editing.md) or [reading](../agently-product-design/references/reading-overview.md) directly.
 
 ## 交付设计与图稿
