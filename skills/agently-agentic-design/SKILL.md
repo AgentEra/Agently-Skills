@@ -10,7 +10,8 @@ description: "Use to design, understand, tune, or audit a non-trivial model work
 - Designing a model system → [stage and scope](#project-stage-and-scope), then [core workflow](#core-workflow).
 - Diagnosing an existing flow → [current requests and handoffs](#review-an-existing-flow-or-evaluate-a-change). Keep observed contracts separate from proposals.
 - Planning a test or reporting results → [experiment evidence](references/observability-and-validation.md#experiment-and-ab-evidence).
-- Selecting a mechanism → [design references](#read-by-design-question). Before delivery check the [completion gate](#completion-gate).
+- Choosing a mechanism or test → [research comparable tasks](../agently-collaboration/SKILL.md#research-comparable-tasks-before-proposing-options) before proposing options. Use [design references](#read-by-design-question) for the specific decision.
+- Before delivery check the [completion gate](#completion-gate).
 
 For any process design, explanation or review, show and inspect a diagram
 in this response, even for a simple sequence. Keep request and Host handoffs visible. A single factual lookup is not a flow.
@@ -65,8 +66,9 @@ Recheck affected handoffs after authorized changes.
 
 For [quality evaluation](references/observability-and-validation.md#experiment-and-ab-evidence)
 distinguish a plan, an authorized run and analysis of recorded results.
-When choosing or reassessing a method, check [other approaches and explanations](../agently-collaboration/SKILL.md#consider-alternatives-when-they-could-change-the-decision)
-that could change the choice of baseline or test. Conclusions require observations.
+Use comparable practice to inform the test. Keep the agreed baseline and
+identify what observation would distinguish a proposed improvement from it.
+Conclusions require observations.
 Standalone metrics and factual answers do not need the whole audit.
 
 ## Core Workflow
