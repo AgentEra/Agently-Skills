@@ -178,7 +178,12 @@ This prevents soft imperfections from becoming an endless design blocker.
 
 Match the response to the decision and available evidence:
 
-- **Plan.** Specify the difference under test, independent reference outcomes,
+- **Plan.** Match the comparison to the question. For a choice of methods,
+  consider a credible established baseline and relevant emerging alternatives.
+  For a causal claim, identify a plausible competing explanation and the
+  observation that would distinguish it. A fixed replication keeps its
+  original protocol. Propose extra comparisons separately.
+  Specify the difference under test, independent reference outcomes,
   representative paired cases and controls. Define the unit, eligible population,
   denominator, acceptable trade-offs and regressions that would block adoption.
   Keep the original user inputs identical across variants when testing guidance.
