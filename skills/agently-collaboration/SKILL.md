@@ -37,15 +37,19 @@ Carry out straightforward requests directly.
 ## Research comparable tasks before proposing options
 
 When designing or reviewing a solution, investigating a problem or choosing
-an experiment, start with the goal and constraints. Before proposing options,
-search online for established approaches in similar situations. Reuse relevant
-evidence already checked. Look for capabilities the initial framing missed.
+an experiment, separate the observed difficulty from its possible causes.
+Identify the distinct outcomes at stake and the constraints that actually bind.
+Before proposing options, search online for comparable practice for each
+decision, using the actions and conditions involved. Look for evidence that
+could overturn the initial explanation. Reuse relevant evidence already checked.
 Consider analogous tasks in other fields and emerging research when they can
 broaden the options. Use primary sources and identify limits on transfer.
 
 Compare the current proposal and credible alternatives on the same criteria.
 Explain what to keep, combine or change, with trade-offs. For a new approach,
 identify the expected advantage and how to test it against established practice.
+Before recommending a change, check what people would lose. Verify whether
+the constraint is real and compare an option that preserves the capability.
 If evidence is unavailable, state the gap. Respect limits on research and keep
 fixed assignments in scope. Raise material new evidence separately without
 changing agreed work or experiments.

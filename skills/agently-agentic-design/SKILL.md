@@ -66,7 +66,8 @@ Recheck affected handoffs after authorized changes.
 
 For [quality evaluation](references/observability-and-validation.md#experiment-and-ab-evidence)
 distinguish a plan, an authorized run and analysis of recorded results.
-Use comparable practice to inform the test. Keep the agreed baseline and
+Separate the observed outcome from competing explanations. Use comparable
+practice to find a test that distinguishes them. Keep the agreed baseline and
 identify what observation would distinguish a proposed improvement from it.
 Conclusions require observations.
 Standalone metrics and factual answers do not need the whole audit.
@@ -148,6 +149,10 @@ After ownership is clear:
   process fields with an explicit consumer and retention contract.
 
 ## Completion Gate
+
+Before recommending a change, replay affected tasks against the baseline.
+Check which outcomes become harder or impossible and whether the trade-off
+is required or avoidable.
 
 Before implementation, confirm that every invariant has one owner, every
 request boundary has a reason, every output field has an authorized consumer,
