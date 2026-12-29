@@ -58,7 +58,7 @@ def load_cases() -> list[dict]:
 def list_candidate_paths(skill_name: str) -> list[Path]:
     skill_dir = SKILLS / skill_name
     candidates: list[Path] = [skill_dir / "SKILL.md"]
-    for subdir in ("references", "examples"):
+    for subdir in ("modules", "references", "examples"):
         target_dir = skill_dir / subdir
         if not target_dir.exists():
             continue

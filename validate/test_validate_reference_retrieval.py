@@ -78,3 +78,13 @@ unrelated
 support anchor
 
 """
+
+
+def test_product_modules_are_retrievable():
+    validator = _load_validator()
+    owner = "agently-product-design"
+    modules = set((validator.SKILLS / owner / "modules").glob("*.md"))
+    assert modules and modules <= set(validator.list_candidate_paths(owner))
+    docs = dict(validator.build_candidate_docs({"matched_skills": [owner]}))
+    for module in modules:
+        assert docs[module.relative_to(validator.ROOT).as_posix()].strip()
