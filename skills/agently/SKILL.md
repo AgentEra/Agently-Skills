@@ -9,7 +9,7 @@ description: Route ambiguous product, document, or Agentic work to the right des
 
 结合前文判断本轮要解决什么。单独读取所需入口，遇截断补读对应段落。短追问继承原任务。各安装组合所含入口不同，缺少可选技能时按当前要求和宿主能力继续。专业分工不清时再看[职责边界](#route-by-owner)。
 
-- 设计产品、交互或系统 → [应用设计](../agently-product-design/SKILL.md)。尚需决定行为时先查同类方案，讨论操作前后用 Wireflow，重大变更先查现行架构并画出影响。所有流程都[配图](#交付设计与图稿)。
+- 设计产品、交互或系统 → [应用设计](../agently-product-design/SKILL.md)。形成候选前先调研相似场景的成熟做法，讨论操作前后用 Wireflow，重大变更先查现行架构并画出影响。所有流程都[配图](#交付设计与图稿)。
 - 只改文稿或帮助理解 → [写作与解读](../agently-writing-and-editing/SKILL.md)。涉及调整业务机制先做设计。
 - 模型与程序怎么分工、流程审核与质量实验 → [Agentic 设计](../agently-agentic-design/SKILL.md)。
 - 已定实现 → [单次请求](../agently-request/SKILL.md)、[工作流](../agently-triggerflow/SKILL.md)、[工具与服务](../agently-runtime/SKILL.md)、[进程内生命周期](../agently-stage/SKILL.md)或[框架迁移](../agently-migration/SKILL.md)。
@@ -29,7 +29,7 @@ Read the whole request, including earlier turns. Identify what the user is askin
 交付文稿时，按[成稿用途](../agently-product-design/references/common-review.md#按用途选择结构与标题)区分正式文稿、辅助解读和现场速查。用户提问的句式不决定文稿的体例。
 
 When researching a problem, choosing a direction or planning a comparison,
-[check alternatives against the goal](../agently-collaboration/SKILL.md#consider-alternatives-when-they-could-change-the-decision)
+[check alternatives against the goal](../agently-collaboration/SKILL.md#research-comparable-tasks-before-proposing-options)
 alongside the relevant specialist. Keep fixed assignments within scope.
 
 For mixed work, establish the substantive answer before editing its presentation. Respect the requested scope, format and stack. Ask only if the remaining ambiguity would materially change the work. If the writing entry is missing, use [editing](../agently-product-design/references/prose-editing.md) or [reading](../agently-product-design/references/reading-overview.md) directly.

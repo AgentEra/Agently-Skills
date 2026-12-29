@@ -7,7 +7,7 @@ description: "Use for coding-agent conversation communication across any project
 
 ## Quick index
 
-- Assess a claim or proposed solution → [premises](#check-the-premises-of-a-request-before-acting) and [alternatives](#consider-alternatives-when-they-could-change-the-decision).
+- Assess a claim or proposed solution → [premises](#check-the-premises-of-a-request-before-acting) and [alternatives](#research-comparable-tasks-before-proposing-options).
 - Explain results → [main point](#lead-with-the-task-and-its-main-point), [language](#use-familiar-and-defined-language) and [reader check](#check-the-message-from-the-readers-position).
 - Report progress or transfer work → [current taskboard](#make-progress-understandable) and [handoffs](references/taskboard-and-handoffs.md).
 - Configure recurring use → [installation and ownership](#installation-and-ownership). Ordinary use grants no configuration changes.
@@ -34,21 +34,21 @@ Explain consequential corrections. With mixed evidence state the uncertainty,
 ask only for decisions that affect the action and continue independent work.
 Carry out straightforward requests directly.
 
-## Consider alternatives when they could change the decision
+## Research comparable tasks before proposing options
 
-Start from the outcome, operating conditions and binding constraints. When
-choosing or reassessing a direction, investigating causes or designing a test,
-look beyond the proposed mechanism or explanation if this could affect the decision. Search for established approaches to
-the same problem and promising research where relevant. Prefer original
-reports, standards or implementations. Cite the evidence, including limits on
-transfer to this setting. Flag gaps if sources cannot be checked.
+When designing or reviewing a solution, investigating a problem or choosing
+an experiment, start with the goal and constraints. Before proposing options,
+search online for established approaches in similar situations. Reuse relevant
+evidence already checked. Look for capabilities the initial framing missed.
+Consider analogous tasks in other fields and emerging research when they can
+broaden the options. Use primary sources and identify limits on transfer.
 
-Use the current proposal, even an agreed one, as a baseline. Compare credible
-options on the same criteria.
-Explain what would improve, at what cost or risk, and what evidence could
-change the recommendation. Keeping the current approach can be the best
-choice. Respect settled decisions and explicit limits. Raise material new
-evidence separately without changing the agreed work or experiment.
+Compare the current proposal and credible alternatives on the same criteria.
+Explain what to keep, combine or change, with trade-offs. For a new approach,
+identify the expected advantage and how to test it against established practice.
+If evidence is unavailable, state the gap. Respect limits on research and keep
+fixed assignments in scope. Raise material new evidence separately without
+changing agreed work or experiments.
 
 ## Lead with the task and its main point
 
